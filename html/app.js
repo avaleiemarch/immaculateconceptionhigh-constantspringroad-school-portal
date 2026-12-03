@@ -1,5 +1,7 @@
 (() => {
   'use strict';
+  const auth = window.portalAuth;
+  if (!auth || !auth.requireRole('administrator')) return;
   const STORAGE = Object.freeze({ students: 'cit2011.students', subjects: 'cit2011.subjects', grades: 'cit2011.grades' });
   const $ = (selector) => document.querySelector(selector);
   const $$ = (selector) => [...document.querySelectorAll(selector)];
