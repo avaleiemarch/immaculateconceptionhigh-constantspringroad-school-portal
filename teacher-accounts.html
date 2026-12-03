@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Teacher Accounts | CIT2011</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="auth.js" defer></script>
+  <script src="teacher-accounts.js" defer></script>
+</head>
+<body>
+  <main class="main-content access-home">
+    <header class="topbar"><div><p class="eyebrow">LOGIN & DATA SETUP</p><h1>Teacher accounts</h1></div><div class="top-actions"><a class="button button-outline" href="admin-view.html">Back</a><button class="button button-outline" id="accounts-sign-out">Sign out</button></div></header>
+    <section class="panel account-panel">
+      <div class="section-heading"><div><p class="eyebrow">NEW TEACHER</p><h2>Create an account</h2><p class="muted">The teacher will use these details to sign in to the teacher view.</p></div></div>
+      <form id="teacher-account-form" class="account-form">
+        <label>Teacher name<input id="new-teacher-name" required maxlength="100" autocomplete="name"></label>
+        <label>Email address<input id="new-teacher-email" required type="email" maxlength="120" autocomplete="email"></label>
+        <label>Temporary password<input id="new-teacher-password" required type="password" minlength="8" autocomplete="new-password"><small class="field-hint">Use at least 8 characters. Give the password directly to the teacher.</small></label>
+        <div id="account-message" class="form-message" role="status" aria-live="polite"></div>
+        <button class="button button-primary" type="submit">Create teacher account</button>
+      </form>
+    </section>
+    <section class="panel">
+      <div class="section-heading"><div><p class="eyebrow">ACCOUNTS</p><h2>Teachers with portal access</h2></div></div>
+      <ul id="teacher-account-list" class="subject-list"></ul>
+    </section>
+  </main>
+</body>
+</html>
