@@ -12,7 +12,7 @@ section { background: white; padding: clamp(1rem, 4vw, 2rem); border: 1px solid 
 h1, h2 { margin-top: 0; }
 label { display: block; font-weight: 600; }
 select, input, button { font: inherit; padding: .45rem .65rem; border: 1px solid #74859b; border-radius: .35rem; background: white; color: inherit; }
-input { width: 7rem; }
+input[type="number"] { width: 7rem; }
 button { background: #175451; color: white; cursor: pointer; margin-top: 1rem; }
 table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
 th, td { padding: .55rem .35rem; text-align: left; border-bottom: 1px solid #d3dce7; }
@@ -25,20 +25,28 @@ caption { text-align: left; font-weight: 600; }
   #report { border: 0; padding: 0; }
 }
 </style>
-<header>School Portal</header>
+<header>School Portal · <a href="teacher.html" style="color: inherit">Teacher view</a> <button id="sign-out" type="button">Sign out</button></header>
 <main>
 <h1>Teacher dashboard</h1>
 <section id="grade-entry" aria-labelledby="entry-title">
 <h2 id="entry-title">Grade entry</h2>
 <label for="subject">Subject</label>
 <select id="subject"></select>
+<label for="semester">Semester</label>
+<select id="semester"></select>
+<details>
+<summary>Manage enrollment</summary>
+<p>Select the students who take this subject in the selected semester.</p>
+<div id="enrollment-list"></div>
+<button id="save-enrollment" type="button" disabled>Save enrollment</button>
+</details>
 <p>Enter grades from 0 to 100. A blank field removes a saved grade.</p>
 <form id="grades">
 <table>
 <thead><tr><th scope="col">Student</th><th scope="col">Grade (%)</th></tr></thead>
 <tbody id="grade-rows"></tbody>
 </table>
-<button id="save" type="submit">Save grades</button>
+<button id="save" type="submit" disabled>Save grades</button>
 </form>
 <p id="status" role="status"></p>
 </section>
@@ -47,7 +55,7 @@ caption { text-align: left; font-weight: 600; }
 <div id="report-controls">
 <label for="student">Student</label>
 <select id="student"></select>
-<button id="print" type="button">Print report card</button>
+<button id="print" type="button" disabled>Print report card</button>
 </div>
 <table>
 <caption id="report-name"></caption>
@@ -56,126 +64,217 @@ caption { text-align: left; font-weight: 600; }
 </table>
 </section>
 </main>
+<script src="auth.js"></script>
 <script>
 "use strict";
 
-// Replace the demo data and storage functions with the portal's shared data layer.
-// Use the logged-in teacher's assigned subjects when connecting to the portal.
-const subjects = [
-  { id: "web", name: "Web Programming" },
-  { id: "math", name: "Mathematics" },
-  { id: "english", name: "English" }
-];
-const students = [
-  { id: "s1", name: "Ari James", subjects: ["web", "math", "english"] },
-  { id: "s2", name: "Sam Lee", subjects: ["web", "english"] },
-  { id: "s3", name: "Alex Clarke", subjects: ["math", "english"] }
-];
-const storageKey = "school-portal-teacher-demo-v1";
-const sampleGrades = { web: { s1: 85 }, math: { s3: 92 } };
-
-function readGrades() {
-  const saved = localStorage.getItem(storageKey);
-  return saved === null ? sampleGrades : JSON.parse(saved);
+const auth = window.portalAuth;
+if (auth?.requireRole("teacher")) {
+  startTeacherWorkflow();
 }
 
-function writeGrades(grades) {
-  localStorage.setItem(storageKey, JSON.stringify(grades));
-}
+function startTeacherWorkflow() {
+  const studentKey = "cit2011.students";
+  const subjectKey = "cit2011.subjects";
+  const gradeKey = "cit2011.grades";
+  const enrollmentKey = "cit2011.teacherEnrollments";
+  const subjectSelect = document.querySelector("#subject");
+  const semesterSelect = document.querySelector("#semester");
+  const studentSelect = document.querySelector("#student");
+  const gradeRows = document.querySelector("#grade-rows");
+  const reportRows = document.querySelector("#report-rows");
+  const reportName = document.querySelector("#report-name");
+  const status = document.querySelector("#status");
+  const saveButton = document.querySelector("#save");
+  const printButton = document.querySelector("#print");
+  const enrollmentList = document.querySelector("#enrollment-list");
+  const enrollmentSave = document.querySelector("#save-enrollment");
 
-const subjectSelect = document.querySelector("#subject");
-const studentSelect = document.querySelector("#student");
-const gradeRows = document.querySelector("#grade-rows");
-const reportRows = document.querySelector("#report-rows");
-const status = document.querySelector("#status");
-const saveButton = document.querySelector("#save");
-let grades;
-
-function addOptions(select, items) {
-  for (const item of items) {
-    select.add(new Option(item.name, item.id));
+  function readList(key) {
+    const saved = localStorage.getItem(key);
+    if (saved === null) return [];
+    const list = JSON.parse(saved);
+    if (!Array.isArray(list)) throw new Error("Expected a list for " + key);
+    return list;
   }
-}
 
-function renderGradeEntry() {
-  const subjectId = subjectSelect.value;
-  const enrolled = students.filter(student => student.subjects.includes(subjectId));
-  gradeRows.replaceChildren();
-  saveButton.disabled = enrolled.length === 0;
-  if (!enrolled.length) {
-    const cell = gradeRows.insertRow().insertCell();
-    cell.colSpan = 2;
-    cell.textContent = "No students enrolled in this subject.";
+  function addCell(row, value) {
+    row.insertCell().textContent = value;
   }
-  for (const student of enrolled) {
-    const row = gradeRows.insertRow();
-    const label = document.createElement("label");
-    label.htmlFor = "grade-" + student.id;
-    label.textContent = student.name;
-    row.insertCell().append(label);
 
-    const input = document.createElement("input");
-    input.id = label.htmlFor;
-    input.dataset.studentId = student.id;
-    input.type = "number";
-    input.min = "0";
-    input.max = "100";
-    input.step = "any";
-    input.value = grades[subjectId]?.[student.id] ?? "";
-    row.insertCell().append(input);
-  }
-}
+  const subjectName = value => value.trim().toLowerCase();
+  const matches = (record, subject, semester) =>
+    subjectName(record.subject) === subjectName(subject) && record.semester === semester;
 
-function renderReport() {
-  const student = students.find(item => item.id === studentSelect.value);
-  document.querySelector("#report-name").textContent = student.name;
-  reportRows.replaceChildren();
-  for (const subject of subjects.filter(item => student.subjects.includes(item.id))) {
-    const row = reportRows.insertRow();
-    row.insertCell().textContent = subject.name;
-    row.insertCell().textContent = grades[subject.id]?.[student.id] ?? "Not entered";
-  }
-}
-
-try {
-  grades = readGrades();
-} catch {
-  grades = sampleGrades;
-  status.textContent = "Saved grades could not be loaded. Showing sample grades.";
-}
-addOptions(subjectSelect, subjects);
-addOptions(studentSelect, students);
-renderGradeEntry();
-renderReport();
-
-subjectSelect.addEventListener("change", () => {
-  renderGradeEntry();
-  status.textContent = "";
-});
-studentSelect.addEventListener("change", renderReport);
-document.querySelector("#print").addEventListener("click", () => window.print());
-
-document.querySelector("#grades").addEventListener("submit", event => {
-  event.preventDefault();
-  const subjectId = subjectSelect.value;
+  let students, subjects, grades, enrollments;
   try {
-    const latest = readGrades();
-    const subjectGrades = { ...latest[subjectId] };
-    for (const input of gradeRows.querySelectorAll("input")) {
-      if (input.value === "") {
-        delete subjectGrades[input.dataset.studentId];
-      } else {
-        subjectGrades[input.dataset.studentId] = input.valueAsNumber;
+    students = readList(studentKey);
+    subjects = readList(subjectKey);
+    grades = readList(gradeKey);
+    enrollments = readList(enrollmentKey);
+  } catch {
+    status.textContent = "The shared portal data could not be loaded.";
+    return;
+  }
+
+  const semesters = [...new Set([
+    ...students.map(student => student.activeSemester),
+    ...grades.map(grade => grade.semester)
+  ].filter(Boolean))];
+  for (const subject of subjects) subjectSelect.add(new Option(subject, subject));
+  for (const semester of semesters) semesterSelect.add(new Option(semester, semester));
+  for (const student of students) studentSelect.add(new Option(student.fullName, student.studentId));
+
+  function enrolledIds(subject, semester) {
+    const roster = enrollments.find(record => matches(record, subject, semester));
+    if (roster) return roster.studentIds;
+    return grades.filter(grade => matches(grade, subject, semester)).map(grade => grade.studentId);
+  }
+
+  function renderGradeEntry() {
+    const subject = subjectSelect.value;
+    const semester = semesterSelect.value;
+    const ids = enrolledIds(subject, semester);
+    const enrolled = students.filter(student => ids.includes(student.studentId));
+    gradeRows.replaceChildren();
+    enrollmentList.replaceChildren();
+    enrollmentSave.disabled = !subject || !semester || students.length === 0;
+    saveButton.disabled = enrolled.length === 0;
+
+    for (const student of students.filter(item =>
+      item.activeSemester === semester || ids.includes(item.studentId))) {
+      const label = document.createElement("label");
+      const checkbox = document.createElement("input");
+      checkbox.type = "checkbox";
+      checkbox.value = student.studentId;
+      checkbox.checked = ids.includes(student.studentId);
+      label.append(checkbox, " " + student.fullName);
+      enrollmentList.append(label);
+    }
+
+    if (enrolled.length === 0) {
+      const cell = gradeRows.insertRow().insertCell();
+      cell.colSpan = 2;
+      cell.textContent = subject && semester
+        ? "No students enrolled. Use Manage enrollment to select students."
+        : "Add subjects and students in the admin dashboard first.";
+    }
+    for (const student of enrolled) {
+      const row = gradeRows.insertRow();
+      addCell(row, student.fullName);
+      const input = document.createElement("input");
+      input.type = "number";
+      input.min = "0";
+      input.max = "100";
+      input.step = "any";
+      input.dataset.studentId = student.studentId;
+      input.setAttribute("aria-label", "Grade for " + student.fullName);
+      const grade = grades.find(item => item.studentId === student.studentId && matches(item, subject, semester));
+      input.value = grade?.score ?? "";
+      row.insertCell().append(input);
+    }
+  }
+
+  function renderReport() {
+    const student = students.find(item => item.studentId === studentSelect.value);
+    const semester = semesterSelect.value;
+    reportRows.replaceChildren();
+    reportName.textContent = student && semester ? student.fullName + " · " + semester : "";
+    printButton.disabled = !student || !semester;
+    if (!student || !semester) return;
+
+    const results = grades.filter(grade => grade.studentId === student.studentId && grade.semester === semester);
+    const reportSubjects = [...subjects];
+    for (const result of results) {
+      if (!reportSubjects.some(subject => subjectName(subject) === subjectName(result.subject))) {
+        reportSubjects.push(result.subject);
       }
     }
-    const updated = { ...latest, [subjectId]: subjectGrades };
-    writeGrades(updated);
-    grades = updated;
-    renderReport();
-    status.textContent = "Grades saved for " + subjectSelect.selectedOptions[0].text + ".";
-  } catch {
-    status.textContent = "Grades could not be saved. Check that browser storage is available and try again.";
+    for (const subject of reportSubjects) {
+      const result = results.find(grade => matches(grade, subject, semester));
+      if (!result && !enrolledIds(subject, semester).includes(student.studentId)) continue;
+      const row = reportRows.insertRow();
+      addCell(row, subject);
+      addCell(row, result?.score ?? "Not entered");
+    }
+    if (reportRows.rows.length === 0) {
+      const cell = reportRows.insertRow().insertCell();
+      cell.colSpan = 2;
+      cell.textContent = "No subjects or grades for this semester.";
+    }
   }
-});
+
+  function render() {
+    renderGradeEntry();
+    renderReport();
+  }
+
+  for (const select of [subjectSelect, semesterSelect]) {
+    select.addEventListener("change", () => {
+      status.textContent = "";
+      render();
+    });
+  }
+  studentSelect.addEventListener("change", renderReport);
+  printButton.addEventListener("click", () => window.print());
+  document.querySelector("#sign-out").addEventListener("click", () => auth.signOut());
+
+  enrollmentSave.addEventListener("click", () => {
+    const subject = subjectSelect.value;
+    const semester = semesterSelect.value;
+    const studentIds = Array.from(enrollmentList.querySelectorAll("input:checked"), input => input.value);
+    try {
+      const latest = readList(enrollmentKey);
+      const updated = [...latest.filter(record => !matches(record, subject, semester)), { subject, semester, studentIds }];
+      localStorage.setItem(enrollmentKey, JSON.stringify(updated));
+      enrollments = updated;
+      render();
+      status.textContent = "Enrollment saved.";
+    } catch {
+      status.textContent = "Enrollment could not be saved.";
+    }
+  });
+
+  document.querySelector("#grades").addEventListener("submit", event => {
+    event.preventDefault();
+    const subject = subjectSelect.value;
+    const semester = semesterSelect.value;
+    const inputs = Array.from(gradeRows.querySelectorAll("input"));
+    if (!subject || !semester || inputs.length === 0) return;
+    try {
+      const latest = readList(gradeKey);
+      const changedIds = new Set(inputs.map(input => input.dataset.studentId));
+      const updated = latest.filter(grade =>
+        !changedIds.has(grade.studentId) || !matches(grade, subject, semester));
+      const updatedAt = new Date().toISOString();
+      for (const input of inputs) {
+        if (input.value === "") continue;
+        const score = input.valueAsNumber;
+        if (!Number.isFinite(score) || score < 0 || score > 100) {
+          status.textContent = "Enter grades from 0 to 100.";
+          return;
+        }
+        updated.push({ studentId: input.dataset.studentId, subject, semester, score, updatedAt });
+      }
+      // Keep the roster when the last pre-existing grade is cleared.
+      if (!enrollments.some(record => matches(record, subject, semester))) {
+        const latestEnrollments = readList(enrollmentKey);
+        if (!latestEnrollments.some(record => matches(record, subject, semester))) {
+          latestEnrollments.push({ subject, semester, studentIds: [...changedIds] });
+          localStorage.setItem(enrollmentKey, JSON.stringify(latestEnrollments));
+        }
+        enrollments = latestEnrollments;
+      }
+      localStorage.setItem(gradeKey, JSON.stringify(updated));
+      grades = updated;
+      renderReport();
+      status.textContent = "Grades saved for " + subject + ".";
+    } catch {
+      status.textContent = "Grades could not be saved.";
+    }
+  });
+
+  render();
+}
 </script>
 </html>
