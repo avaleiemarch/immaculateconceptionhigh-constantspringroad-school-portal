@@ -6,6 +6,21 @@
   <meta name="description" content="Student registry and academic grades dashboard">
   <title>Admin Dashboard | CIT2011</title>
   <link rel="stylesheet" href="styles.css">
+  <style>
+    .button-sign-out {
+      background: #00008b;
+      color: #fff;
+    }
+
+    .button-sign-out:hover {
+      background: #0000cd;
+    }
+
+    .button-sign-out:focus-visible {
+      outline: 3px solid #0000cd;
+      outline-offset: 2px;
+    }
+  </style>
   <script src="auth.js" defer></script>
   <script src="app.js" defer></script>
 </head>
@@ -22,8 +37,26 @@
   </aside>
 
   <main class="main-content" id="overview">
-    <header class="topbar"><div><p class="eyebrow">CIT2011 · ADMIN DASHBOARD</p><h1>Student administration</h1></div><div class="top-actions"><span class="today" id="today"></span><span class="avatar">AD</span></div></header>
-    <section class="welcome"><div><p class="eyebrow light">ACADEMIC OPERATIONS</p><h2>Keep student records and results in one place.</h2><p>Manage the registry, organize active semesters, and review grades by subject.</p></div><a class="button button-white" href="#students">Open registry <span>→</span></a></section>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">CIT2011 · ADMIN DASHBOARD</p>
+        <h1>Student administration</h1>
+      </div>
+      <div class="top-actions">
+        <span class="today" id="today"></span>
+        <span class="avatar">AD</span>
+        <button class="button button-sign-out" type="button" onclick="window.portalAuth.signOut()">Sign out</button>
+      </div>
+    </header>
+
+    <section class="welcome">
+      <div>
+        <p class="eyebrow light">ACADEMIC OPERATIONS</p>
+        <h2>Keep student records and results in one place.</h2>
+        <p>Manage the registry, organize active semesters, and review grades by subject.</p>
+      </div>
+      <a class="button button-white" href="#students">Open registry <span>→</span></a>
+    </section>
 
     <section class="stats" aria-label="Registry summary">
       <article class="stat-card"><div class="stat-icon violet">♧</div><p>Registered students</p><strong id="student-count">0</strong><small>Student records in this browser</small></article>
@@ -43,6 +76,7 @@
       <div class="table-wrap"><table><thead><tr><th>STUDENT</th><th>STUDENT ID</th><th>SUBJECT</th><th>SEMESTER</th><th>SCORE</th><th>UPDATED</th><th><span class="sr-only">Actions</span></th></tr></thead><tbody id="grade-rows"></tbody></table><div class="empty-state" id="grades-empty"><div class="empty-icon">▤</div><strong>No grade entries yet</strong><p>Add subjects and student results to build the academic matrix.</p><button class="text-button" id="empty-grade">＋ Add a result</button></div></div>
       <p class="grade-note">Scores are stored as entered. Confirm the course list, grading scale and pass rules with your group before integration.</p>
     </section>
+
     <footer>Admin Dashboard <span>·</span> CIT2011 group project <span>·</span> Prototype data is stored in this browser</footer>
   </main>
 
