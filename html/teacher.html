@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Teacher View | CIT2011</title>
+  <link rel="stylesheet" href="portal.css">
+  <script src="auth.js" defer></script>
+  <script src="teacher.js" defer></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#teacher-home"><span class="brand-mark">S</span><span>School<span class="brand-light"> Portal</span><small>TEACHER VIEW</small></span></a>
+    <p class="nav-label">MENU</p>
+    <nav aria-label="Main navigation"><a class="nav-item active" href="#teacher-home"><span>▤</span> Grade overview</a></nav>
+    <div class="sidebar-bottom"><span class="status-dot"></span> Changes save on this device <small>Browser storage · local only</small></div>
+  </aside>
+  <main class="main-content" id="teacher-home">
+    <header class="topbar"><div><p class="eyebrow">CIT2011 · TEACHER VIEW</p><h1>Welcome, <span id="teacher-name">Teacher</span></h1></div><div class="top-actions"><button class="button button-outline" id="teacher-sign-out">Sign out</button></div></header>
+    <section class="welcome"><div><p class="eyebrow light">GRADE OVERVIEW</p><h2>Student results</h2><p>View results saved in the shared browser data for this project.</p></div></section>
+    <section class="stats" aria-label="Grade summary"><article class="stat-card"><p>Students</p><strong id="teacher-student-count">0</strong><small>In the browser registry</small></article><article class="stat-card"><p>Results</p><strong id="teacher-grade-count">0</strong><small>Saved grade entries</small></article><article class="stat-card"><p>Subjects</p><strong id="teacher-subject-count">0</strong><small>Added to the subject list</small></article></section>
+    <section class="panel">
+      <div class="section-heading"><div><p class="eyebrow">ACADEMIC PERFORMANCE</p><h2>Grades</h2><p class="muted">This view reads the same student, subject and grade lists as the admin page.</p></div></div>
+      <div class="toolbar"><label class="search"><span>⌕</span><input id="teacher-search" type="search" placeholder="Search student, ID or subject" aria-label="Search grades"></label><span id="teacher-results-count" class="result-count">0 results</span></div>
+      <div class="table-wrap"><table id="teacher-grade-table"><thead><tr><th>STUDENT</th><th>STUDENT ID</th><th>SUBJECT</th><th>SEMESTER</th><th>SCORE</th><th>UPDATED</th></tr></thead><tbody id="teacher-grade-rows"></tbody></table><div class="empty-state visible" id="teacher-empty"><div class="empty-icon">▤</div><strong>No grade entries yet</strong><p>Grades will appear here when they are entered in the project.</p></div></div>
+    </section>
+    <footer>Teacher view <span>·</span> CIT2011 group project <span>·</span> Browser data is stored on this device</footer>
+  </main>
+</body>
+</html>
