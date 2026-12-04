@@ -10,20 +10,89 @@
 </head>
 <body>
   <aside class="sidebar">
-    <a class="brand" href="#teacher-home"><span class="brand-mark">S</span><span>School<span class="brand-light"> Portal</span><small>TEACHER VIEW</small></span></a>
+    <a class="brand" href="#teacher-home">
+      <span class="brand-mark">S</span>
+      <span>School<span class="brand-light"> Portal</span><small>TEACHER VIEW</small></span>
+    </a>
     <p class="nav-label">MENU</p>
-    <nav aria-label="Main navigation"><a class="nav-item active" href="#teacher-home"><span>▤</span> Grade overview</a></nav>
+    <nav aria-label="Main navigation">
+      <a class="nav-item active" href="#teacher-home"><span>▤</span> Grade overview</a>
+      <a class="nav-item" href="#grade-entry"><span>＋</span> Grade entry</a>
+      <a class="nav-item" href="#report-card"><span>▧</span> Report cards</a>
+    </nav>
     <div class="sidebar-bottom"><span class="status-dot"></span> Changes save on this device <small>Browser storage · local only</small></div>
   </aside>
+
   <main class="main-content" id="teacher-home">
-    <header class="topbar"><div><p class="eyebrow">CIT2011 · TEACHER VIEW</p><h1>Welcome, <span id="teacher-name">Teacher</span></h1></div><div class="top-actions"><button class="button button-outline" id="teacher-sign-out">Sign out</button></div></header>
-    <section class="welcome"><div><p class="eyebrow light">GRADE OVERVIEW</p><h2>Student results</h2><p>View results saved in the shared browser data for this project.</p></div></section>
-    <section class="stats" aria-label="Grade summary"><article class="stat-card"><p>Students</p><strong id="teacher-student-count">0</strong><small>In the browser registry</small></article><article class="stat-card"><p>Results</p><strong id="teacher-grade-count">0</strong><small>Saved grade entries</small></article><article class="stat-card"><p>Subjects</p><strong id="teacher-subject-count">0</strong><small>Added to the subject list</small></article></section>
-    <section class="panel">
-      <div class="section-heading"><div><p class="eyebrow">ACADEMIC PERFORMANCE</p><h2>Grades</h2><p class="muted">This view reads the same student, subject and grade lists as the admin page.</p></div></div>
-      <div class="toolbar"><label class="search"><span>⌕</span><input id="teacher-search" type="search" placeholder="Search student, ID or subject" aria-label="Search grades"></label><span id="teacher-results-count" class="result-count">0 results</span></div>
-      <div class="table-wrap"><table id="teacher-grade-table"><thead><tr><th>STUDENT</th><th>STUDENT ID</th><th>SUBJECT</th><th>SEMESTER</th><th>SCORE</th><th>UPDATED</th></tr></thead><tbody id="teacher-grade-rows"></tbody></table><div class="empty-state visible" id="teacher-empty"><div class="empty-icon">▤</div><strong>No grade entries yet</strong><p>Grades will appear here when they are entered in the project.</p></div></div>
+    <header class="topbar">
+      <div><p class="eyebrow">CIT2011 · TEACHER VIEW</p><h1>Welcome, <span id="teacher-name">Teacher</span></h1></div>
+      <div class="top-actions"><button class="button button-outline" id="teacher-sign-out">Sign out</button></div>
+    </header>
+
+    <section class="welcome">
+      <div><p class="eyebrow light">GRADE OVERVIEW</p><h2>Student results</h2><p>View results saved in the shared browser data for this project.</p></div>
     </section>
+
+    <section class="stats" aria-label="Grade summary">
+      <article class="stat-card"><p>Students</p><strong id="teacher-student-count">0</strong><small>In the browser registry</small></article>
+      <article class="stat-card"><p>Results</p><strong id="teacher-grade-count">0</strong><small>Saved grade entries</small></article>
+      <article class="stat-card"><p>Subjects</p><strong id="teacher-subject-count">0</strong><small>Added to the subject list</small></article>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading">
+        <div><p class="eyebrow">ACADEMIC PERFORMANCE</p><h2>Grades</h2><p class="muted">Search saved results by student, ID or subject.</p></div>
+      </div>
+      <div class="toolbar">
+        <label class="search"><span>⌕</span><input id="teacher-search" type="search" placeholder="Search student, ID or subject" aria-label="Search grades"></label>
+        <span id="teacher-results-count" class="result-count">0 results</span>
+      </div>
+      <div class="table-wrap">
+        <table id="teacher-grade-table">
+          <thead><tr><th>STUDENT</th><th>STUDENT ID</th><th>SUBJECT</th><th>SEMESTER</th><th>SCORE</th><th>UPDATED</th></tr></thead>
+          <tbody id="teacher-grade-rows"></tbody>
+        </table>
+        <div class="empty-state visible" id="teacher-empty"><div class="empty-icon">▤</div><strong>No grade entries yet</strong><p>Saved grades will appear here.</p></div>
+      </div>
+    </section>
+
+    <section class="panel" id="grade-entry">
+      <div class="section-heading">
+        <div><p class="eyebrow">SUBJECT RESULTS</p><h2>Grade entry</h2><p class="muted">Choose a subject and enter scores for registered students.</p></div>
+      </div>
+      <form id="teacher-grade-form">
+        <label class="select-wrap">Subject
+          <select id="teacher-subject" required></select>
+        </label>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>STUDENT</th><th>STUDENT ID</th><th>SEMESTER</th><th>SCORE (%)</th></tr></thead>
+            <tbody id="teacher-grade-inputs"></tbody>
+          </table>
+        </div>
+        <button class="button button-primary" type="submit">Save grades</button>
+      </form>
+      <p id="teacher-grade-status" class="form-message" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="panel" id="report-card">
+      <div class="section-heading">
+        <div><p class="eyebrow">STUDENT SUMMARY</p><h2>Report card</h2><p class="muted">Choose a student to view their saved results.</p></div>
+      </div>
+      <label class="select-wrap">Student
+        <select id="teacher-report-student" required></select>
+      </label>
+      <h3 id="teacher-report-name"></h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>SUBJECT</th><th>SEMESTER</th><th>SCORE (%)</th></tr></thead>
+          <tbody id="teacher-report-rows"></tbody>
+        </table>
+      </div>
+      <p>Average score: <strong id="teacher-report-average">—</strong></p>
+      <button class="button button-outline" id="teacher-print-report" type="button">Print report card</button>
+    </section>
+
     <footer>Teacher view <span>·</span> CIT2011 group project <span>·</span> Browser data is stored on this device</footer>
   </main>
 </body>
