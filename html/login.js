@@ -38,8 +38,9 @@
     window.location.replace(pages[user.role] || 'immaculateconceptionhigh-constantspringroad-login.html');
   }
 
-  function showForm() {
+  async function showForm() {
     try {
+      if (window.portalSeedPromise) await window.portalSeedPromise;
       auth.ensureStores();
 
       const existingUser = auth.currentUser();

@@ -90,12 +90,9 @@ Demo records used on the pages:
 
 The students are fictional people with ordinary names and ID numbers, so the demo data is never mistaken for real student records.
 
-## Preparing the demo browser
+## Demo data
 
-1. Open the site and use the first-time setup on the login page to create the administrator account.
-2. Sign in as the administrator, open **Portal accounts** and create the teacher account (Mathematics) and the viewer account.
-3. Sign out, then add the demo students, subjects and grades from the dashboard pages.
-4. Reload and sign in as each role to check that each one reaches its own pages.
+The demo accounts, students, subjects, grades and finance records are seeded automatically the first time the portal is opened in a browser where no accounts exist yet. Group members can open the site and sign in with the sample details below without any manual setup. Each browser keeps its own copy of the data, so changes made in one browser do not appear in another.
 
 The GitHub Pages address and a local Live Server address are different origins, so each one needs its own demo data.
 

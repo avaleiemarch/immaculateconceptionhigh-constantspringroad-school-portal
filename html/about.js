@@ -17,7 +17,7 @@
   const list = document.getElementById('faculty-directory');
   if (!list) return;
 
-  const escapeHTML = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({
+  const escapeHTML = (value) => String(value ?? '').replace(/[&<>\"']/g, (char) => ({
     '&': '&amp;',
     '<': '&lt;',
     '>': '&gt;',
@@ -34,22 +34,28 @@
     }
   }
 
-  const accounts = readList('cit2011.accounts');
-  const subjects = readList('cit2011.subjects');
-  const fallbackSubject = subjects.length ? subjects.join(', ') : 'To be assigned';
-  const teachers = accounts.filter((account) => account.role === 'teacher');
+  async function renderFaculty() {
+    if (window.portalSeedPromise) await window.portalSeedPromise;
 
-  if (teachers.length === 0) {
-    list.innerHTML =
-      '<li>No teachers have been added to the portal yet. An administrator adds them from Login and data setup.</li>';
-    return;
+    const accounts = readList('cit2011.accounts');
+    const subjects = readList('cit2011.subjects');
+    const fallbackSubject = subjects.length ? subjects.join(', ') : 'To be assigned';
+    const teachers = accounts.filter((account) => account.role === 'teacher');
+
+    if (teachers.length === 0) {
+      list.innerHTML =
+        '<li>No teachers have been added to the portal yet. An administrator adds them from Login and data setup.</li>';
+      return;
+    }
+
+    list.innerHTML = teachers
+      .map((teacher) =>
+        `<li><strong>${escapeHTML(teacher.fullName)}</strong>` +
+        `<span class="faculty-email">${escapeHTML(teacher.email)}</span>` +
+        `<span class="faculty-subject"><b>Subject:</b> ${escapeHTML(teacher.subject || fallbackSubject)}</span></li>`
+      )
+      .join('');
   }
 
-  list.innerHTML = teachers
-    .map((teacher) =>
-      `<li><strong>${escapeHTML(teacher.fullName)}</strong>` +
-      `<span class="faculty-email">${escapeHTML(teacher.email)}</span>` +
-      `<span class="faculty-subject"><b>Subject:</b> ${escapeHTML(teacher.subject || fallbackSubject)}</span></li>`
-    )
-    .join('');
+  renderFaculty();
 })();
