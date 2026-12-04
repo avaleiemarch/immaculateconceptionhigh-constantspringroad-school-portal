@@ -17,16 +17,15 @@
   const auth = window.portalAuth;
   const $ = (selector) => document.querySelector(selector);
   const setup = $('#setup-section');
-  const signIn = $('#signin-section');
-  let message;
+  const setupDivider = $('#setup-divider');
+  const firstRunNote = $('#first-run-note');
+  const signinMessage = $('#signin-message');
+  const setupMessage = $('#setup-message');
 
-  function showMessage(text, isError = false) {
-    if (!message) {
-      message = $('#signin-section').hidden ? $('#setup-message') : $('#signin-message');
-    }
-
-    message.textContent = text;
-    message.classList.toggle('error', isError);
+  function showMessage(node, text, isError = false) {
+    if (!node) return;
+    node.textContent = text;
+    node.classList.toggle('error', isError);
   }
 
   function routeFor(user) {
@@ -49,22 +48,24 @@
         return;
       }
 
+      // The sign-in form is always on the page; the setup part only appears
+      // on a browser where no account has been created yet.
       const needsAdmin = auth.accounts().length === 0;
       setup.hidden = !needsAdmin;
-      signIn.hidden = needsAdmin;
-      message = needsAdmin ? $('#setup-message') : $('#signin-message');
+      setupDivider.hidden = !needsAdmin;
+      firstRunNote.hidden = !needsAdmin;
     } catch {
-      showMessage('Browser storage is unavailable. Open this page through the school website or a local web server.', true);
+      showMessage(signinMessage, 'Browser storage is unavailable. Open this page through the school website or a local web server.', true);
     }
   }
 
   $('#setup-form').addEventListener('submit', async (event) => {
     event.preventDefault();
-    showMessage('');
+    showMessage(setupMessage, '');
 
     const password = $('#setup-password').value;
     if (password !== $('#setup-confirm').value) {
-      showMessage('The passwords do not match.', true);
+      showMessage(setupMessage, 'The passwords do not match.', true);
       return;
     }
 
@@ -78,13 +79,13 @@
       const user = await auth.signIn($('#setup-email').value, password);
       routeFor(user);
     } catch (error) {
-      showMessage(error.message || 'The administrator account could not be created.', true);
+      showMessage(setupMessage, error.message || 'The administrator account could not be created.', true);
     }
   });
 
   $('#signin-form').addEventListener('submit', async (event) => {
     event.preventDefault();
-    showMessage('');
+    showMessage(signinMessage, '');
 
     try {
       const user = await auth.signIn(
@@ -94,7 +95,7 @@
       );
       routeFor(user);
     } catch (error) {
-      showMessage(error.message || 'Sign-in failed.', true);
+      showMessage(signinMessage, error.message || 'Sign-in failed.', true);
     }
   });
 

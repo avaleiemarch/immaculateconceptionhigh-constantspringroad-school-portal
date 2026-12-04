@@ -47,28 +47,19 @@
 
   <main id="master" class="login-main">
     <section class="login-card">
-      <div class="login-brand">
+      <section class="login-brand">
         <p class="eyebrow">SCHOOL PORTAL</p>
         <h1>Welcome back</h1>
-        <p class="login-intro">Choose your account type and sign in.</p>
-      </div>
-
-      <section id="setup-section" hidden>
-        <p class="eyebrow">FIRST-TIME SETUP</p>
-        <h1>Create the administrator account</h1>
-        <p class="login-intro">The first account becomes the administrator. Teacher accounts can be created after signing in.</p>
-        <form id="setup-form">
-          <label>Administrator name<input id="setup-name" required maxlength="100" autocomplete="name"></label>
-          <label>Email address<input id="setup-email" required type="email" maxlength="120" autocomplete="email"></label>
-          <label>Password<input id="setup-password" required type="password" minlength="8" autocomplete="new-password"></label>
-          <label>Confirm password<input id="setup-confirm" required type="password" minlength="8" autocomplete="new-password"></label>
-          <div id="setup-message" class="form-message" role="status" aria-live="polite"></div>
-          <button type="submit">Create account and continue</button>
-        </form>
+        <p class="login-intro">Sign in with your school account to open the portal.</p>
       </section>
 
-      <section id="signin-section" hidden>
+      <p id="first-run-note" class="first-run-note" hidden>
+        No accounts are saved in this browser yet. Create the administrator account below.
+      </p>
+
+      <section id="signin-section">
         <p class="eyebrow">ACCOUNT SIGN IN</p>
+        <h2>Sign in</h2>
         <form id="signin-form">
           <label>Sign in as
             <select id="signin-role" required>
@@ -81,6 +72,22 @@
           <label>Password<input id="signin-password" required type="password" autocomplete="current-password"></label>
           <div id="signin-message" class="form-message" role="status" aria-live="polite"></div>
           <button type="submit">Sign in</button>
+        </form>
+      </section>
+
+      <div id="setup-divider" class="login-divider" hidden><span>First-time setup</span></div>
+
+      <section id="setup-section" hidden>
+        <p class="eyebrow">FIRST-TIME SETUP</p>
+        <h2>Create the administrator account</h2>
+        <p class="login-intro">The first account becomes the administrator. Teacher and viewer accounts can be created after signing in.</p>
+        <form id="setup-form">
+          <label>Administrator name<input id="setup-name" required maxlength="100" autocomplete="name"></label>
+          <label>Email address<input id="setup-email" required type="email" maxlength="120" autocomplete="email"></label>
+          <label>Password<input id="setup-password" required type="password" minlength="8" autocomplete="new-password"></label>
+          <label>Confirm password<input id="setup-confirm" required type="password" minlength="8" autocomplete="new-password"></label>
+          <div id="setup-message" class="form-message" role="status" aria-live="polite"></div>
+          <button type="submit">Create account and continue</button>
         </form>
       </section>
 
