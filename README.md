@@ -82,11 +82,11 @@ Demo records used on the pages:
 
 | Data | Values |
 | --- | --- |
-| Students | `1000001`–`1000004`, Test Student One to Test Student Four |
+| Students | `2301458` Shanice Reid, `2411906` Mikayla Thompson, `2503167` Brianna Clarke, `2508742` Tianna Campbell |
 | Subjects | Mathematics, English Language, Information Technology |
 | Grades | One or more results per student in the subjects above |
 
-The names are deliberately fake so the demo data is never mistaken for real student records.
+The students are fictional people with ordinary names and ID numbers, so the demo data is never mistaken for real student records.
 
 ## Preparing the demo browser
 
