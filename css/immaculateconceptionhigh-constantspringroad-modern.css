@@ -86,6 +86,12 @@ body > header::after {
 }
 
 /* ---------- 4. HEADINGS ---------- */
+/* The page header bar sits on the page background, not on the blue banner. */
+main .topbar {
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
 main h1 {
     background: linear-gradient(92deg, #00008b 0%, #2c4bff 45%, #0aa3a3 100%);
     -webkit-background-clip: text;
@@ -97,6 +103,10 @@ main h1 {
 
 h2, h3 {
     letter-spacing: -0.01em;
+}
+
+.welcome h2 {
+    color: #fff;
 }
 
 .eyebrow {
@@ -362,6 +372,16 @@ table tbody tr {
 .login-brand {
     background: linear-gradient(150deg, #00008b, #0000cd 60%, #2130e0) !important;
     color: #fff;
+}
+
+.login-brand h1 {
+    background: none;
+    -webkit-text-fill-color: #fff;
+    color: #fff;
+}
+
+.login-brand .eyebrow {
+    color: #cfe0ff;
 }
 
 /* ---------- 12. ANIMATION ---------- */
