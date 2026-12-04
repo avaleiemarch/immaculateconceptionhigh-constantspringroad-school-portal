@@ -22,6 +22,8 @@ The portal has public pages for visitors and a login that sends each user to the
 - First-time setup: the first account created becomes the administrator
 - Passwords are hashed with PBKDF2 and a random salt, never stored as plain text
 - Each dashboard checks the signed-in user's role and redirects anyone who does not hold it
+- The administration links (Admin home, Students & Grades, Finance, Reports) stay out of the
+  menu until someone signs in
 - Signing out clears the stored session
 
 **Administrator**
@@ -72,11 +74,11 @@ Signing in sends each role to its own starting page: administrator to `admin-vie
 
 The demo data lives in the browser, so the accounts below only exist in a browser where the demo data has been seeded. Create them through the login page and the accounts page, never by writing to `localStorage` by hand.
 
-| Role | Email | Password | Lands on |
-| --- | --- | --- | --- |
-| Administrator | `admin@demo.school` | `Admin#2026` | Admin home |
-| Teacher (Mathematics) | `teacher@demo.school` | `Teacher#2026` | Teacher view |
-| Viewer | `viewer@demo.school` | `Viewer#2026` | Reports |
+| Name | Role | Email | Password | Lands on |
+| --- | --- | --- | --- | --- |
+| Brandon Cole | Administrator | `admin@demo.school` | `Admin#2026` | Admin home |
+| Gerry Brown | Teacher (Mathematics) | `teacher@demo.school` | `Teacher#2026` | Teacher view |
+| Antonique Tulloch | Viewer | `viewer@demo.school` | `Viewer#2026` | Reports |
 
 Demo records used on the pages:
 
