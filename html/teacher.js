@@ -113,18 +113,22 @@
 
   function subjectsForTeacher() {
     const assigned = String(user.subject || '').trim();
+    const sorted = subjects
+      .slice()
+      .sort((a, b) => String(a).localeCompare(String(b)));
 
-    if (!assigned) {
-      return subjects
-        .slice()
-        .sort((a, b) => String(a).localeCompare(String(b)));
-    }
+    if (!assigned) return sorted;
 
-    const matches = subjects.filter(
+    // The teacher's own subject comes first and is selected; every other
+    // subject on the school list stays available for grade entry.
+    const own = sorted.filter(
       (subject) => String(subject).toLowerCase() === assigned.toLowerCase()
     );
+    const others = sorted.filter(
+      (subject) => String(subject).toLowerCase() !== assigned.toLowerCase()
+    );
 
-    return matches.length ? matches : [assigned];
+    return own.concat(others);
   }
 
   function renderSubjectOptions() {
