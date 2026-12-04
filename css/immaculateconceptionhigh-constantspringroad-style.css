@@ -6,10 +6,9 @@
 
     Group Members:
     1. Avalei March - 2509865
-    2. Alexia Burkley - 2408730
-    3. Brandon Cole - 2405942
-    4. Gerry Brown - 2506281
-    5. Antonique Tulloch - 2401011
+    2. Brandon Cole - 2405942
+    3. Gerry Brown - 2506281
+    4. Antonique Tulloch - 2401011
 */
 /* ---------- 1. CSS VARIABLES ---------- */
 :root {
@@ -241,4 +240,27 @@ header {
 a:focus-visible {
     outline: 3px solid #7fb2ff;
     outline-offset: 3px;
+}
+
+.faculty-directory {
+  list-style: none;
+  padding: 0;
+}
+
+.faculty-directory li {
+  padding: 0.7rem 0;
+  border-bottom: 1px solid #d7dbe7;
+}
+
+.faculty-directory span {
+  display: block;
+}
+
+.faculty-directory .faculty-email {
+  color: #5a6172;
+  font-size: 0.95rem;
+}
+
+.faculty-directory .faculty-subject {
+  margin-top: 0.3rem;
 }

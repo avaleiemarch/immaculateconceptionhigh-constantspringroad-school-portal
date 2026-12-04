@@ -25,7 +25,21 @@ if (!currentUser) {
     document.getElementById("reportForm").addEventListener("submit", function(event) {
         event.preventDefault();
 
-        let students = JSON.parse(localStorage.getItem("financeStudents")) || [];
+        let registry = JSON.parse(localStorage.getItem("cit2011.students")) || [];
+        let finance = JSON.parse(localStorage.getItem("financeStudents")) || [];
+
+        let students = registry.map(function(student) {
+            let account = finance.find(function(record) {
+                return String(record.id) === String(student.studentId);
+            });
+
+            return {
+                id: student.studentId,
+                name: student.fullName,
+                fees: account ? account.fees : 0,
+                paid: account ? account.paid : 0
+            };
+        });
         let search = document.getElementById("reportSearch").value.toLowerCase().trim();
 
         let student = students.find(function(student) {

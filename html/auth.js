@@ -118,7 +118,7 @@ Group Members:
     return user;
   }
 
-  async function addAccount({ fullName, email, password, role }) {
+  async function addAccount({ fullName, email, password, role, subject }) {
     ensureStores();
 
     const list = accounts();
@@ -143,6 +143,7 @@ Group Members:
       fullName: cleanName,
       email: cleanEmail,
       role,
+      subject: String(subject || '').trim(),
       salt,
       passwordHash: await passwordHash(String(password), salt),
       createdAt: new Date().toISOString()

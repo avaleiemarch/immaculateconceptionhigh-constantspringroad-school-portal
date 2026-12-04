@@ -6,10 +6,9 @@
 
     Group Members:
     1. Avalei March - 2509865
-    2. Alexia Burkley - 2408730
-    3. Brandon Cole - 2405942
-    4. Gerry Brown - 2506281
-    5. Antonique Tulloch - 2401011
+    2. Brandon Cole - 2405942
+    3. Gerry Brown - 2506281
+    4. Antonique Tulloch - 2401011
 -->
 <!DOCTYPE html>
 <html lang="en">
@@ -122,7 +121,10 @@
                             placeholder="Type your message here..." required></textarea>
                     </div>
 
-                    <div class="form-buttons">
+                                        <p id="contact-status" role="status" aria-live="polite"
+                        style="margin: 0; font-weight: 700; color: #1d7a46;"></p>
+
+<div class="form-buttons">
                         <button type="submit">Send Message</button>
                         <button type="reset">Clear Form</button>
                     </div>
@@ -134,5 +136,47 @@
     <footer>
         <p>&copy; 2026 School Portal. All Rights Reserved.</p>
     </footer>
+<script>
+  (function () {
+    const form = document.getElementById('contact-form');
+    const status = document.getElementById('contact-status');
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+
+      let messages = [];
+
+      try {
+        messages = JSON.parse(localStorage.getItem('cit2011.messages')) || [];
+      } catch (error) {
+        messages = [];
+      }
+
+      const name = document.getElementById('contact-name').value.trim();
+
+      messages.push({
+        fullName: name,
+        email: document.getElementById('contact-email').value.trim(),
+        phone: document.getElementById('contact-phone').value.trim(),
+        enquiryType: document.getElementById('contact-enquiry').value,
+        subject: document.getElementById('contact-subject').value.trim(),
+        message: document.getElementById('contact-message').value.trim(),
+        sentAt: new Date().toISOString()
+      });
+
+      try {
+        localStorage.setItem('cit2011.messages', JSON.stringify(messages));
+      } catch (error) {
+        status.style.color = '#a3283d';
+        status.textContent = 'This browser cannot store the message.';
+        return;
+      }
+
+      status.style.color = '#1d7a46';
+      status.textContent = `Thank you, ${name}. Your message was received and the school office will reply within two working days.`;
+      form.reset();
+    });
+  })();
+</script>
 </body>
 </html>

@@ -24,6 +24,23 @@
     "'": '&#39;'
   }[char]));
 
+  function renderSubjectOptions() {
+    const select = $('#new-teacher-subject');
+    if (!select) return;
+
+    let subjects = [];
+    try {
+      subjects = JSON.parse(localStorage.getItem('cit2011.subjects')) || [];
+    } catch (error) {
+      subjects = [];
+    }
+
+    select.innerHTML = '<option value="">All subjects</option>' +
+      subjects.map((subject) =>
+        `<option value="${escapeHTML(subject)}">${escapeHTML(subject)}</option>`
+      ).join('');
+  }
+
   function render() {
     const accounts = auth.listAccounts().filter((account) =>
       account.role === 'teacher' || account.role === 'viewer'
@@ -47,7 +64,8 @@
     const details = {
       fullName: $('#new-teacher-name').value,
       email: $('#new-teacher-email').value,
-      password: $('#new-teacher-password').value
+      password: $('#new-teacher-password').value,
+      subject: $('#new-teacher-subject').value
     };
 
     message.textContent = '';
@@ -69,5 +87,6 @@
     }
   });
 
+  renderSubjectOptions();
   render();
 })();

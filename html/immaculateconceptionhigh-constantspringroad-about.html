@@ -6,10 +6,9 @@
 
     Group Members:
     1. Avalei March - 2509865
-    2. Alexia Burkley - 2408730
-    3. Brandon Cole - 2405942
-    4. Gerry Brown - 2506281
-    5. Antonique Tulloch - 2401011
+    2. Brandon Cole - 2405942
+    3. Gerry Brown - 2506281
+    4. Antonique Tulloch - 2401011
 -->
 <!DOCTYPE html>
 <html lang="en">
@@ -76,7 +75,53 @@
                 <li><b>Ms. Bridgette Pinto</b> - Lower School Vice Principal</li>
                 <li><b>Mr. Ramsay McDonald</b> - Home-School Association President</li>
             </ul>
+
+            <h4>Faculty &amp; Subjects</h4>
+            <p>Teachers listed on the school portal next to the academic subject each one is assigned to.</p>
+            <ul id="faculty-directory" class="faculty-directory"></ul>
         </section>
     </main>
+<script>
+  (function () {
+    const list = document.getElementById('faculty-directory');
+    if (!list) return;
+
+    const escapeHTML = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      '"': '&quot;',
+      "'": '&#39;'
+    }[char]));
+
+    let accounts = [];
+    let subjects = [];
+
+    try {
+      accounts = JSON.parse(localStorage.getItem('cit2011.accounts')) || [];
+      subjects = JSON.parse(localStorage.getItem('cit2011.subjects')) || [];
+    } catch (error) {
+      accounts = [];
+    }
+
+    const teachers = accounts.filter((account) => account.role === 'teacher');
+    const assigned = (teacher) =>
+      teacher.subject || (subjects.length ? subjects.join(', ') : 'To be assigned');
+
+    if (teachers.length === 0) {
+      list.innerHTML =
+        '<li>No teachers have been added to the portal yet. An administrator adds them from Login and data setup.</li>';
+      return;
+    }
+
+    list.innerHTML = teachers
+      .map((teacher) =>
+        `<li><strong>${escapeHTML(teacher.fullName)}</strong>` +
+        `<span class="faculty-email">${escapeHTML(teacher.email)}</span>` +
+        `<span class="faculty-subject"><b>Subject:</b> ${escapeHTML(assigned(teacher))}</span></li>`
+      )
+      .join('');
+  })();
+</script>
 </body>
 </html>
