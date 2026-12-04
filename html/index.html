@@ -18,50 +18,39 @@
       name="description"
       content="Student registry and academic grades dashboard"
     />
-    <title>Admin Dashboard | CIT2011</title>
+    <title>Admin Dashboard | Immaculate Conception High School</title>
     <link rel="stylesheet" href="styles.css" />
-    <style>
-      .button-sign-out {
-        background: #00008b;
-        color: #fff;
-      }
-
-      .button-sign-out:hover {
-        background: #0000cd;
-      }
-
-      .button-sign-out:focus-visible {
-        outline: 3px solid #0000cd;
-        outline-offset: 2px;
-      }
-    </style>
     <script src="auth.js" defer></script>
     <script src="app.js" defer></script>
   </head>
   <body>
+    <header class="site-header">
+      <a href="immaculateconceptionhigh-constantspringroad-index.html" class="site-title">
+        <img src="../assets/images/logo.png" alt="Immaculate Conception High School logo" class="site-logo" />
+        Immaculate Conception High School Portal
+      </a>
+      <nav aria-label="Portal navigation">
+        <ul class="nav-links">
+          <li><a href="immaculateconceptionhigh-constantspringroad-index.html">Home</a></li>
+          <li><a href="admin-view.html">Admin Home</a></li>
+          <li><a href="index.html" class="active">Students &amp; Grades</a></li>
+          <li><a href="immaculateconceptionhigh-constantspringroad-finance.html">Finance</a></li>
+          <li><a href="immaculateconceptionhigh-constantspringroad-reports.html">Reports</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <div class="dashboard-layout">
     <aside class="sidebar">
-      <a class="brand" href="#overview" aria-label="School Portal home"
-        ><span class="brand-mark">S</span
-        ><span
-          >School<span class="brand-light"> Portal</span
-          ><small>ADMIN PORTAL</small></span
-        ></a
-      >
+      <a class="brand" href="#overview" aria-label="ICHS admin portal">
+        <img src="../assets/images/logo.png" alt="" class="brand-mark" />
+        <span>ICHS<span class="brand-light"> Portal</span><small>ADMIN PORTAL</small></span>
+      </a>
       <p class="nav-label">MENU</p>
-      <nav aria-label="Main navigation">
+      <nav aria-label="Dashboard sections">
         <a class="nav-item active" href="#overview"><span>▦</span> Overview</a>
         <a class="nav-item" href="#students"><span>♧</span> Student registry</a>
         <a class="nav-item" href="#grades"><span>▤</span> Grades matrix</a>
-        <a
-          class="nav-item"
-          href="immaculateconceptionhigh-constantspringroad-finance.html"
-          ><span>▣</span> Financial Dashboard</a
-        >
-        <a
-          class="nav-item"
-          href="immaculateconceptionhigh-constantspringroad-reports.html"
-          ><span>▤</span> Student Reports</a
-        >
       </nav>
       <div class="sidebar-bottom">
         <span class="status-dot"></span> Changes save on this device
@@ -72,7 +61,7 @@
     <main class="main-content" id="overview">
       <header class="topbar">
         <div>
-          <p class="eyebrow">CIT2011 · ADMIN DASHBOARD</p>
+          <p class="eyebrow">ICHS · ADMIN DASHBOARD</p>
           <h1>Student administration</h1>
         </div>
         <div class="top-actions">
@@ -241,10 +230,11 @@
       </section>
 
       <footer>
-        Admin Dashboard <span>·</span> CIT2011 group project
-        <span>·</span> Prototype data is stored in this browser
+        Immaculate Conception High School <span>·</span> Admin Dashboard
+        <span>·</span> Data is saved in this browser
       </footer>
     </main>
+    </div>
 
     <dialog id="student-dialog">
       <form id="student-form" method="dialog">
@@ -273,8 +263,11 @@
           >Student ID<input
             id="student-id"
             required
-            maxlength="40"
-            placeholder="Enter student ID" /></label
+            pattern="[0-9]{7}"
+            maxlength="7"
+            inputmode="numeric"
+            title="Student ID must be exactly 7 digits"
+            placeholder="e.g. 2405942" /></label
         ><label
           >Email address<input
             id="student-email"
@@ -283,12 +276,12 @@
             autocomplete="email"
             placeholder="name@example.com" /></label
         ><label
-          >Active semester<input
-            id="student-semester"
-            required
-            maxlength="80"
-            placeholder="Enter semester label"
-        /></label>
+          >Active semester<select id="student-semester" required>
+            <option value="">Choose semester</option>
+            <option value="Semester 1">Semester 1</option>
+            <option value="Semester 2">Semester 2</option>
+          </select></label
+        >
         <div class="dialog-actions">
           <button type="button" class="button button-outline" data-close>
             Cancel</button
@@ -319,11 +312,11 @@
           >Student<select id="grade-student" required></select></label
         ><label>Subject<select id="grade-subject" required></select></label
         ><label
-          >Semester<input
-            id="grade-semester"
-            required
-            maxlength="80"
-            placeholder="Enter semester label" /></label
+          >Semester<select id="grade-semester" required>
+            <option value="">Choose semester</option>
+            <option value="Semester 1">Semester 1</option>
+            <option value="Semester 2">Semester 2</option>
+          </select></label
         ><label
           >Score<input
             id="grade-score"

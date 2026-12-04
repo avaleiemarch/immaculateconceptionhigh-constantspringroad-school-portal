@@ -1029,3 +1029,88 @@ select:focus-visible {
   outline: 3px solid #7fb2ff;
   outline-offset: 2px;
 }
+/* ---------- SIGN-OUT BUTTON ---------- */
+.button-sign-out {
+  background: #00008b;
+  color: #fff;
+}
+
+.button-sign-out:hover {
+  background: #0000cd;
+}
+
+.button-sign-out:focus-visible {
+  outline: 3px solid #0000cd;
+  outline-offset: 2px;
+}
+
+/* ---------- SCHOOL HEADER (matches the public pages) ---------- */
+.site-header {
+  background: linear-gradient(110deg, #00008b, #0000cd);
+  box-shadow: 0 8px 24px rgba(0, 0, 80, 0.2);
+}
+
+.site-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 1rem;
+  color: #fff;
+  font-weight: bold;
+  font-size: 18px;
+  text-decoration: none;
+}
+
+.site-logo {
+  height: 40px;
+  width: auto;
+}
+
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0.6rem;
+}
+
+.nav-links a {
+  padding: 0.5rem 0.9rem;
+  border-radius: 8px;
+  color: #fff;
+  text-decoration: none;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  background: #fff;
+  color: #00008b;
+}
+
+/* ---------- DASHBOARD LAYOUT (sidebar beside content, under header) ---------- */
+.dashboard-layout {
+  display: grid;
+  grid-template-columns: auto 1fr;
+}
+
+.dashboard-layout .sidebar {
+  position: static;
+}
+
+.dashboard-layout .main-content {
+  margin-left: 0;
+}
+
+img.brand-mark {
+  background: none;
+  object-fit: contain;
+}
+
+@media (max-width: 650px) {
+  .dashboard-layout {
+    grid-template-columns: 1fr;
+  }
+}
