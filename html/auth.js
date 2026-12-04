@@ -1,3 +1,16 @@
+/*
+Course: CIT2011 Web Programming
+Project: Group Project - Immaculate Conception High School Portal
+File: auth.js
+Lab: Friday 8-9:50AM
+
+Group Members:
+1. Avalei March - 2509865
+2. Alexia Burkley - 2408730
+3. Brandon Cole - 2405942
+4. Gerry Brown - 2506281
+5. Antonique Tulloch - 2401011
+*/
 (() => {
   'use strict';
 
@@ -10,6 +23,7 @@
   });
 
   const LOGIN_PAGE = 'immaculateconceptionhigh-constantspringroad-login.html';
+  const REPORTS_PAGE = 'immaculateconceptionhigh-constantspringroad-reports.html';
   const encoder = new TextEncoder();
 
   function ensureStores() {
@@ -41,8 +55,7 @@
   }
 
   function randomSalt() {
-    const bytes = crypto.getRandomValues(new Uint8Array(16));
-    return toHex(bytes);
+    return toHex(crypto.getRandomValues(new Uint8Array(16)));
   }
 
   async function passwordHash(password, salt) {
@@ -81,9 +94,13 @@
   }
 
   function goToRolePage(role) {
-    window.location.replace(
-      role === 'administrator' ? 'admin-view.html' : 'teacher.html'
-    );
+    const pages = {
+      administrator: 'admin-view.html',
+      teacher: 'teacher.html',
+      viewer: REPORTS_PAGE
+    };
+
+    window.location.replace(pages[role] || LOGIN_PAGE);
   }
 
   function requireRole(role) {
@@ -111,6 +128,10 @@
 
     if (!cleanName || !cleanEmail || String(password || '').length < 8) {
       throw new Error('Enter a name, a valid email and a password with at least 8 characters.');
+    }
+
+    if (!['administrator', 'teacher', 'viewer'].includes(role)) {
+      throw new Error('Choose a valid account type.');
     }
 
     if (list.some((account) => account.email.toLowerCase() === cleanEmail)) {
@@ -151,6 +172,16 @@
     return addAccount({ ...details, role: 'teacher' });
   }
 
+  async function createViewer(details) {
+    const user = currentUser();
+
+    if (!user || user.role !== 'administrator') {
+      throw new Error('Sign in as an administrator to create Portal Viewer accounts.');
+    }
+
+    return addAccount({ ...details, role: 'viewer' });
+  }
+
   async function signIn(email, password, expectedRole) {
     const cleanEmail = String(email || '').trim().toLowerCase();
     const account = accounts().find((item) => item.email.toLowerCase() === cleanEmail);
@@ -166,8 +197,12 @@
     }
 
     if (expectedRole && account.role !== expectedRole) {
-      const accountType = account.role === 'administrator' ? 'administrator' : 'teacher';
-      throw new Error(`This account is set up for the ${accountType} sign-in option.`);
+      const roleNames = {
+        administrator: 'administrator',
+        teacher: 'teacher',
+        viewer: 'Portal Viewer'
+      };
+      throw new Error(`This account is set up for the ${roleNames[account.role] || 'selected'} sign-in option.`);
     }
 
     const session = {
@@ -203,6 +238,7 @@
     requireRole,
     createFirstAdmin,
     createTeacher,
+    createViewer,
     signIn,
     signOut,
     listAccounts
