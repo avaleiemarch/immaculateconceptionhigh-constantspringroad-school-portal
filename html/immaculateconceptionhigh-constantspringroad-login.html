@@ -30,14 +30,14 @@
     <section class="login-card">
       <div class="login-brand">
         <p class="eyebrow">SCHOOL PORTAL</p>
-        <h1>Sign in</h1>
-        <p class="login-intro">Use the email and password provided for your account.</p>
+        <h1>Welcome back</h1>
+        <p class="login-intro">Choose your account type and sign in.</p>
       </div>
 
       <section id="setup-section" hidden>
         <p class="eyebrow">FIRST-TIME SETUP</p>
         <h1>Create the administrator account</h1>
-        <p class="login-intro">The first account becomes the administrator. You can create teacher accounts after signing in.</p>
+        <p class="login-intro">The first account becomes the administrator. Teacher accounts can be created after signing in.</p>
         <form id="setup-form">
           <label>Administrator name<input id="setup-name" required maxlength="100" autocomplete="name"></label>
           <label>Email address<input id="setup-email" required type="email" maxlength="120" autocomplete="email"></label>
@@ -49,10 +49,14 @@
       </section>
 
       <section id="signin-section" hidden>
-        <p class="eyebrow">SCHOOL PORTAL</p>
-        <h1>Sign in</h1>
-        <p class="login-intro">Use the email and password provided for your account. Your account opens the correct view.</p>
+        <p class="eyebrow">ACCOUNT SIGN IN</p>
         <form id="signin-form">
+          <label>Sign in as
+            <select id="signin-role" required>
+              <option value="administrator">Administrator</option>
+              <option value="teacher">Teacher</option>
+            </select>
+          </label>
           <label>Email address<input id="signin-email" required type="email" maxlength="120" autocomplete="username"></label>
           <label>Password<input id="signin-password" required type="password" autocomplete="current-password"></label>
           <div id="signin-message" class="form-message" role="status" aria-live="polite"></div>
@@ -60,8 +64,13 @@
         </form>
       </section>
 
-      <p class="login-note">This class project stores accounts and records in this browser only. It is a demonstration and should not be used to protect real student information.</p>
-      <a class="login-back" href="immaculateconceptionhigh-constantspringroad-index.html">Back to the school home page</a>
+      <section class="visitor-option">
+        <p class="eyebrow">JUST VISITING?</p>
+        <a href="immaculateconceptionhigh-constantspringroad-index.html">Continue as a school visitor <span aria-hidden="true">→</span></a>
+        <p>Visit the public school pages without an account.</p>
+      </section>
+
+      <p class="login-note">This class project stores accounts and records in this browser. It is a demonstration and should not be used to protect real student information.</p>
     </section>
   </main>
 </body>
