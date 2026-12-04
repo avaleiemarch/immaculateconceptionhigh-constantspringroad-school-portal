@@ -1,20 +1,89 @@
 <!doctype html>
+<!--
+   Course: CIT2011 Web Programming
+   Project: Group Project - Immaculate Conception High School Portal
+   File: admin-view.html
+   Lab: Friday 8-9:50AM
+   Group Members:
+   1. Avalei March - 2509865
+   2. Brandon Cole - 2405942
+   3. Gerry Brown - 2506281
+   4. Antonique Tulloch - 2401011
+-->
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Administrator Access | CIT2011</title>
+  <title>Administrator Access | Immaculate Conception High School</title>
   <link rel="stylesheet" href="portal.css">
   <script src="auth.js" defer></script>
   <script src="admin-view.js" defer></script>
 </head>
 <body>
+  <header class="site-header">
+    <a href="immaculateconceptionhigh-constantspringroad-index.html" class="site-title">
+      <img src="../assets/images/logo.png" alt="Immaculate Conception High School logo" class="site-logo">
+      Immaculate Conception High School Portal
+    </a>
+    <nav aria-label="Portal navigation">
+      <ul class="nav-links">
+        <li><a href="immaculateconceptionhigh-constantspringroad-index.html">Home</a></li>
+        <li><a href="admin-view.html" class="active">Admin Home</a></li>
+        <li><a href="index.html">Students &amp; Grades</a></li>
+        <li><a href="immaculateconceptionhigh-constantspringroad-finance.html">Finance</a></li>
+        <li><a href="immaculateconceptionhigh-constantspringroad-reports.html">Reports</a></li>
+      </ul>
+    </nav>
+  </header>
+
   <main class="main-content access-home">
-    <header class="topbar"><div><p class="eyebrow">CIT2011 · ADMINISTRATOR</p><h1>Welcome, <span id="admin-name">Administrator</span></h1></div><div class="top-actions"><button class="button button-outline" id="admin-sign-out">Sign out</button></div></header>
-    <section class="welcome"><div><p class="eyebrow light">ADMIN VIEW</p><h2>School portal access</h2><p>Open the student dashboard or manage teacher sign-in accounts.</p></div></section>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">ICHS · ADMINISTRATOR</p>
+        <h1>Welcome, <span id="admin-name">Administrator</span></h1>
+      </div>
+      <div class="top-actions">
+        <button class="button button-outline" id="admin-sign-out">Sign out</button>
+      </div>
+    </header>
+
+    <section class="welcome">
+      <div>
+        <p class="eyebrow light">ADMIN VIEW</p>
+        <h2>School portal access</h2>
+        <p>Open the student dashboard, finance, reports or manage portal accounts.</p>
+      </div>
+    </section>
+
     <section class="stats access-cards">
-      <article class="stat-card access-card"><div class="stat-icon violet">♧</div><p>STUDENT ADMINISTRATION</p><h2>Student dashboard</h2><small>Manage student records, subjects and grades.</small><a class="button button-primary" href="index.html">Open dashboard</a></article>
-      <article class="stat-card access-card"><div class="stat-icon mint">✓</div><p>LOGIN & DATA SETUP</p><h2>Teacher accounts</h2><small>Create sign-in accounts for teachers.</small><a class="button button-outline" href="teacher-accounts.html">Manage teachers</a></article>
+      <article class="stat-card access-card">
+        <div class="stat-icon violet">♧</div>
+        <p>STUDENT ADMINISTRATION</p>
+        <h2>Student dashboard</h2>
+        <small>Manage student records, subjects and grades.</small>
+        <a class="button button-primary" href="index.html">Open dashboard</a>
+      </article>
+      <article class="stat-card access-card">
+        <div class="stat-icon mint">✓</div>
+        <p>LOGIN &amp; DATA SETUP</p>
+        <h2>Portal accounts</h2>
+        <small>Create sign-in accounts for teachers and viewers.</small>
+        <a class="button button-outline" href="teacher-accounts.html">Manage accounts</a>
+      </article>
+      <article class="stat-card access-card">
+        <div class="stat-icon violet">▣</div>
+        <p>FINANCE</p>
+        <h2>Tuition ledger</h2>
+        <small>Record payments and check balances.</small>
+        <a class="button button-outline" href="immaculateconceptionhigh-constantspringroad-finance.html">Open finance</a>
+      </article>
+      <article class="stat-card access-card">
+        <div class="stat-icon mint">▤</div>
+        <p>REPORTS</p>
+        <h2>Student reports</h2>
+        <small>Search a student's grades and fees.</small>
+        <a class="button button-outline" href="immaculateconceptionhigh-constantspringroad-reports.html">Open reports</a>
+      </article>
     </section>
   </main>
 </body>

@@ -1,28 +1,84 @@
 <!doctype html>
+<!--
+   Course: CIT2011 Web Programming
+   Project: Group Project - Immaculate Conception High School Portal
+   File: teacher-accounts.html
+   Lab: Friday 8-9:50AM
+   Group Members:
+   1. Avalei March - 2509865
+   2. Brandon Cole - 2405942
+   3. Gerry Brown - 2506281
+   4. Antonique Tulloch - 2401011
+-->
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Teacher Accounts | CIT2011</title>
+  <title>Portal Accounts | Immaculate Conception High School</title>
   <link rel="stylesheet" href="portal.css">
   <script src="auth.js" defer></script>
   <script src="teacher-accounts.js" defer></script>
 </head>
 <body>
+  <header class="site-header">
+    <a href="immaculateconceptionhigh-constantspringroad-index.html" class="site-title">
+      <img src="../assets/images/logo.png" alt="Immaculate Conception High School logo" class="site-logo">
+      Immaculate Conception High School Portal
+    </a>
+    <nav aria-label="Portal navigation">
+      <ul class="nav-links">
+        <li><a href="immaculateconceptionhigh-constantspringroad-index.html">Home</a></li>
+        <li><a href="admin-view.html">Admin Home</a></li>
+        <li><a href="index.html">Students &amp; Grades</a></li>
+        <li><a href="immaculateconceptionhigh-constantspringroad-finance.html">Finance</a></li>
+        <li><a href="immaculateconceptionhigh-constantspringroad-reports.html">Reports</a></li>
+      </ul>
+    </nav>
+  </header>
+
   <main class="main-content access-home">
-    <header class="topbar"><div><p class="eyebrow">LOGIN & DATA SETUP</p><h1>Teacher accounts</h1></div><div class="top-actions"><a class="button button-outline" href="admin-view.html">Back</a><button class="button button-outline" id="accounts-sign-out">Sign out</button></div></header>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">LOGIN &amp; DATA SETUP</p>
+        <h1>Portal accounts</h1>
+      </div>
+      <div class="top-actions">
+        <a class="button button-outline" href="admin-view.html">Back</a>
+        <button class="button button-outline" id="accounts-sign-out">Sign out</button>
+      </div>
+    </header>
+
     <section class="panel account-panel">
-      <div class="section-heading"><div><p class="eyebrow">NEW TEACHER</p><h2>Create an account</h2><p class="muted">The teacher will use these details to sign in to the teacher view.</p></div></div>
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">NEW ACCOUNT</p>
+          <h2>Create an account</h2>
+          <p class="muted">Create sign-in details for a teacher or Portal Viewer.</p>
+        </div>
+      </div>
+
       <form id="teacher-account-form" class="account-form">
-        <label>Teacher name<input id="new-teacher-name" required maxlength="100" autocomplete="name"></label>
+        <label>Account type
+          <select id="new-account-role" required>
+            <option value="teacher">Teacher</option>
+            <option value="viewer">Portal Viewer</option>
+          </select>
+        </label>
+        <label>Full name<input id="new-teacher-name" required maxlength="100" autocomplete="name"></label>
         <label>Email address<input id="new-teacher-email" required type="email" maxlength="120" autocomplete="email"></label>
-        <label>Temporary password<input id="new-teacher-password" required type="password" minlength="8" autocomplete="new-password"><small class="field-hint">Use at least 8 characters. Give the password directly to the teacher.</small></label>
+        <label>Temporary password<input id="new-teacher-password" required type="password" minlength="8" autocomplete="new-password"><small class="field-hint">Use at least 8 characters. Give the password directly to the account holder.</small></label>
         <div id="account-message" class="form-message" role="status" aria-live="polite"></div>
-        <button class="button button-primary" type="submit">Create teacher account</button>
+        <button class="button button-primary" type="submit">Create account</button>
       </form>
     </section>
+
     <section class="panel">
-      <div class="section-heading"><div><p class="eyebrow">ACCOUNTS</p><h2>Teachers with portal access</h2></div></div>
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">ACCOUNTS</p>
+          <h2>Accounts with portal access</h2>
+        </div>
+      </div>
       <ul id="teacher-account-list" class="subject-list"></ul>
     </section>
   </main>

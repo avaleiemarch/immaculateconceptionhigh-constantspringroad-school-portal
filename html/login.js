@@ -11,14 +11,19 @@
     if (!message) {
       message = $('#signin-section').hidden ? $('#setup-message') : $('#signin-message');
     }
+
     message.textContent = text;
     message.classList.toggle('error', isError);
   }
 
   function routeFor(user) {
-    window.location.replace(
-      user.role === 'administrator' ? 'admin-view.html' : 'teacher.html'
-    );
+    const pages = {
+      administrator: 'admin-view.html',
+      teacher: 'teacher.html',
+      viewer: 'immaculateconceptionhigh-constantspringroad-reports.html'
+    };
+
+    window.location.replace(pages[user.role] || 'immaculateconceptionhigh-constantspringroad-login.html');
   }
 
   function showForm() {
