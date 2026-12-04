@@ -1102,6 +1102,7 @@ select:focus-visible {
 
 .dashboard-layout .main-content {
   margin-left: 0;
+  min-width: 0;
 }
 
 img.brand-mark {
@@ -1111,6 +1112,6 @@ img.brand-mark {
 
 @media (max-width: 650px) {
   .dashboard-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
