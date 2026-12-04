@@ -54,3 +54,73 @@ dialog select:focus {
   border-color: #0000cd;
   box-shadow: 0 0 0 3px #e8f0ff;
 }
+
+body {
+  background:
+    radial-gradient(circle at 95% 5%, #e3eeff 0, transparent 24%),
+    #f7f9ff;
+}
+
+.sidebar {
+  box-shadow: 8px 0 30px rgba(0, 0, 139, 0.06);
+}
+
+.brand-mark {
+  background: linear-gradient(135deg, #00008b, #0000cd);
+  box-shadow: 0 7px 18px rgba(0, 0, 139, 0.24);
+}
+
+.nav-item {
+  transition: color 160ms ease, background-color 160ms ease, transform 160ms ease;
+}
+
+.nav-item:hover {
+  background: #eef4ff;
+  color: #00008b;
+  transform: translateX(3px);
+}
+
+.nav-item.active {
+  background: linear-gradient(100deg, #e8f0ff, #f3f7ff);
+  color: #00008b;
+  box-shadow: inset 3px 0 #0000cd;
+}
+
+.welcome {
+  background: linear-gradient(115deg, #00008b, #0000cd 65%, #2579dc);
+  box-shadow: 0 16px 35px rgba(0, 0, 139, 0.18);
+}
+
+.stat-card,
+.panel {
+  border-color: #e0e9fb;
+  box-shadow: 0 8px 26px rgba(0, 0, 139, 0.06);
+}
+
+.stat-card {
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 32px rgba(0, 0, 139, 0.12);
+}
+
+.button-primary,
+.button {
+  transition: transform 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+}
+
+.button-primary:hover,
+.button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 18px rgba(0, 0, 139, 0.16);
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid #7fb2ff;
+  outline-offset: 2px;
+}

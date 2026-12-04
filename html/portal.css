@@ -3,3 +3,73 @@
 @media(max-width:900px){.sidebar{width:190px;padding-inline:13px}.main-content{margin-left:190px;padding-inline:23px}.welcome h2{font-size:21px}.stats{gap:10px}}@media(max-width:650px){.sidebar{position:static;width:auto;height:auto;padding:12px 16px;border-right:0;border-bottom:1px solid var(--line)}.brand small,.nav-label,.sidebar-bottom{display:none}.sidebar nav{display:flex;margin-top:14px;overflow-x:auto}.nav-item{white-space:nowrap;padding:8px 10px;font-size:11px}.main-content{margin:0;padding:0 13px 22px}.topbar{height:79px}.topbar h1{font-size:18px}.today{display:none}.welcome{padding:22px;align-items:flex-start;flex-direction:column;gap:18px}.welcome h2{font-size:19px}.welcome p:not(.eyebrow){font-size:12px;line-height:1.5}.stats{grid-template-columns:1fr;gap:9px}.stat-card{min-height:101px}.stat-card strong{margin:8px 0 3px}.panel{padding:17px 13px 12px}.section-heading{align-items:flex-start}.section-heading .button{padding:9px 10px}.section-heading h2{font-size:16px}.muted{font-size:10px}.heading-actions{flex-direction:column}.toolbar{flex-wrap:wrap}.search{max-width:none;flex-basis:100%}.select-wrap,.select-wrap select{flex:1;width:100%}.result-count{margin-left:0}table{min-width:700px}}
 .session-name{color:#686c80;font-size:12px;font-weight:600}.form-message.error{color:#b33b52}
 .access-home{max-width:1050px;margin:0 auto;padding:30px}.access-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.access-card{display:flex;flex-direction:column;gap:9px;min-height:210px}.access-card h2{font:700 17px Manrope,sans-serif;margin:0;color:var(--ink)}.access-card .button{align-self:flex-start;margin-top:auto}.account-panel{max-width:760px}.account-form{display:grid;gap:14px;max-width:480px;margin-top:22px}.account-form label{display:grid;gap:6px;color:#606479;font-size:12px;font-weight:600}.account-form input{height:40px;border:1px solid #e6e6ee;border-radius:7px;padding:0 10px;font:12px DM Sans,sans-serif}.account-form input:focus{outline:none;border-color:#0000cd;box-shadow:0 0 0 3px #e8f0ff}.account-form .button{justify-self:start}.form-message{color:#188b70;font-size:12px}.form-message.error{color:#b33b52}@media(max-width:650px){.access-home{padding:16px}.access-cards{grid-template-columns:1fr}}
+
+body {
+  background:
+    radial-gradient(circle at 95% 5%, #e3eeff 0, transparent 24%),
+    #f7f9ff;
+}
+
+.sidebar {
+  box-shadow: 8px 0 30px rgba(0, 0, 139, 0.06);
+}
+
+.brand-mark {
+  background: linear-gradient(135deg, #00008b, #0000cd);
+  box-shadow: 0 7px 18px rgba(0, 0, 139, 0.24);
+}
+
+.nav-item {
+  transition: color 160ms ease, background-color 160ms ease, transform 160ms ease;
+}
+
+.nav-item:hover {
+  background: #eef4ff;
+  color: #00008b;
+  transform: translateX(3px);
+}
+
+.nav-item.active {
+  background: linear-gradient(100deg, #e8f0ff, #f3f7ff);
+  color: #00008b;
+  box-shadow: inset 3px 0 #0000cd;
+}
+
+.welcome {
+  background: linear-gradient(115deg, #00008b, #0000cd 65%, #2579dc);
+  box-shadow: 0 16px 35px rgba(0, 0, 139, 0.18);
+}
+
+.stat-card,
+.panel {
+  border-color: #e0e9fb;
+  box-shadow: 0 8px 26px rgba(0, 0, 139, 0.06);
+}
+
+.stat-card {
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 32px rgba(0, 0, 139, 0.12);
+}
+
+.button-primary,
+.button {
+  transition: transform 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+}
+
+.button-primary:hover,
+.button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 18px rgba(0, 0, 139, 0.16);
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid #7fb2ff;
+  outline-offset: 2px;
+}
