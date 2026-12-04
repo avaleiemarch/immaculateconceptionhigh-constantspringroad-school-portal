@@ -38,7 +38,7 @@ Grade records use these fields:
 }
 ```
 
-The student ID connects a grade to a student record. Before joining this page with the other group sections, agree on the student ID, semester names, subject names or codes, and grading rules. Lexi's login and data setup, Gerry's teacher grade entry, Antonique's tuition ledger, and Avalei's shared layout may each need to use the same choices.
+The student ID connects a grade to a student record. Before joining this page with the other group sections, agree on the student ID, semester names, subject names or codes, and grading rules. The shared login and data setup, Gerry's teacher grade entry, Antonique's tuition ledger, and Avalei's shared layout may each need to use the same choices.
 
 ## Files
 
