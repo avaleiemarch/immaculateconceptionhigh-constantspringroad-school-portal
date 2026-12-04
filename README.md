@@ -144,12 +144,12 @@ js/                   grading, finance and reports scripts
 
 CIT2011 Web Programming · Lab: Friday 8–9:50AM
 
-| Name | ID | Role |
-| --- | --- | --- |
-| Avalei March | 2509865 | UI/UX and core layout: shared CSS, navigation, responsive layout, Home, About and Contact |
-| Brandon Cole | 2405942 | Admin dashboard: student registry and grades matrix |
-| Gerry Brown | 2506281 | Teacher workflow: subject filters, grade entry and report card |
-| Antonique Tulloch | 2401011 | Finance and reporting: tuition ledger, search and read-only reports |
+| Name | ID | BSc programme | Role |
+| --- | --- | --- | --- |
+| Avalei March | 2509865 | BSc Computer Science | UI/UX and core layout: shared CSS, navigation, responsive layout, Home, About and Contact |
+| Brandon Cole | 2405942 | BSc Computer Science | Admin dashboard: student registry and grades matrix |
+| Gerry Brown | 2506281 | BSc Computer Science | Teacher workflow: subject filters, grade entry and report card |
+| Antonique Tulloch | 2401011 | BSc Computer Network and Security | Finance and reporting: tuition ledger, search and read-only reports |
 
 Where each member's part of the code lives:
 
