@@ -102,7 +102,7 @@
         <td>${escapeHTML(student.studentId)}</td>
         <td>${escapeHTML(grade.subject)}</td>
         <td>${escapeHTML(grade.semester)}</td>
-        <td><span class="grade-pill">${escapeHTML(grade.score)}%</span></td>
+        <td><span class="grade-pill">${escapeHTML(grade.score)}%${window.portalGrades.badge(grade.score)}</span></td>
         <td>${escapeHTML(dateLabel(grade.updatedAt))}</td>
       </tr>`;
     }).join('');
@@ -225,7 +225,8 @@
       const row = body.insertRow();
       row.insertCell().textContent = grade.subject;
       row.insertCell().textContent = grade.semester;
-      row.insertCell().textContent = `${grade.score}%`;
+      row.insertCell().innerHTML =
+        `${escapeHTML(grade.score)}%${window.portalGrades.badge(grade.score)}`;
     });
 
     if (!studentGrades.length) {
@@ -241,7 +242,9 @@
       .map((grade) => Number(grade.score))
       .filter(Number.isFinite);
     const average = scores.reduce((total, score) => total + score, 0) / scores.length;
-    $('#teacher-report-average').textContent = `${average.toFixed(1)}%`;
+    $('#teacher-report-average').innerHTML =
+      `${average.toFixed(1)}%${window.portalGrades.badge(average)} ` +
+      `<small>· GPA ${window.portalGrades.gpa(scores).toFixed(2)}</small>`;
   }
 
   $('#teacher-search').addEventListener('input', renderGradeOverview);

@@ -74,7 +74,8 @@ if (!currentUser) {
             studentGrades.forEach(function(grade) {
                 let result = document.createElement("p");
                 result.textContent = grade.subject + ": " +
-                    grade.score + "% (" + grade.semester + ")";
+                    grade.score + "% (" + grade.semester + ") — Grade " +
+                    window.portalGrades.letterFor(grade.score);
                 academicReport.appendChild(result);
             });
         }

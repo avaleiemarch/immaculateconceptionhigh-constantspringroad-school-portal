@@ -307,7 +307,7 @@
           (row) => row.studentId === grade.studentId,
         );
         const key = `${grade.studentId}::${grade.subject}::${grade.semester}`;
-        return `<tr><td><div class="student-cell"><span class="student-initial">${escapeHTML(initials(student.fullName))}</span>${escapeHTML(student.fullName)}</div></td><td><span class="id-pill">${escapeHTML(student.studentId)}</span></td><td>${escapeHTML(grade.subject)}</td><td>${escapeHTML(grade.semester)}</td><td><span class="grade-pill">${escapeHTML(grade.score)}%</span></td><td>${escapeHTML(dateLabel(grade.updatedAt))}</td><td><div class="row-actions"><button class="icon-button" data-edit-grade="${escapeHTML(key)}">Edit</button><button class="icon-button danger" data-delete-grade="${escapeHTML(key)}">Delete</button></div></td></tr>`;
+        return `<tr><td><div class="student-cell"><span class="student-initial">${escapeHTML(initials(student.fullName))}</span>${escapeHTML(student.fullName)}</div></td><td><span class="id-pill">${escapeHTML(student.studentId)}</span></td><td>${escapeHTML(grade.subject)}</td><td>${escapeHTML(grade.semester)}</td><td><span class="grade-pill">${escapeHTML(grade.score)}%${window.portalGrades.badge(grade.score)}</span></td><td>${escapeHTML(dateLabel(grade.updatedAt))}</td><td><div class="row-actions"><button class="icon-button" data-edit-grade="${escapeHTML(key)}">Edit</button><button class="icon-button danger" data-delete-grade="${escapeHTML(key)}">Delete</button></div></td></tr>`;
       })
       .join("");
     $("#grades-empty").classList.toggle("visible", filtered.length === 0);

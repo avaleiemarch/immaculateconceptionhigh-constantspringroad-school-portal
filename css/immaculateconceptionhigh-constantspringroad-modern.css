@@ -1,0 +1,420 @@
+/*
+    Course: CIT2011 Web Programming
+    Project: Group Project - Immaculate Conception High School Portal
+    File: immaculateconceptionhigh-constantspringroad-modern.css
+    Lab: Friday 8-9:50AM
+
+    Group Members:
+    1. Avalei March - 2509865
+    2. Brandon Cole - 2405942
+    3. Gerry Brown - 2506281
+    4. Antonique Tulloch - 2401011
+*/
+
+/* ---------- 1. DESIGN TOKENS ---------- */
+:root {
+    --navy: #00008b;
+    --navy-deep: #050a3a;
+    --navy-bright: #0000cd;
+    --royal: #2c4bff;
+    --sky: #7fb2ff;
+    --mint: #12b886;
+    --ink: #0b1230;
+    --muted: #5a6172;
+    --line: #e1e8ff;
+    --surface: #ffffff;
+    --radius-lg: 22px;
+    --radius-md: 16px;
+    --shadow-sm: 0 10px 26px rgba(8, 18, 90, 0.08);
+    --shadow-lg: 0 24px 58px rgba(8, 18, 90, 0.16);
+    --ease: 200ms cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+/* ---------- 2. PAGE BACKGROUND ---------- */
+body {
+    background:
+        radial-gradient(900px 520px at 6% -10%, #dfe8ff 0, transparent 62%),
+        radial-gradient(760px 480px at 104% 0%, #ece4ff 0, transparent 58%),
+        radial-gradient(700px 420px at 50% 110%, #dff4ee 0, transparent 60%),
+        linear-gradient(180deg, #f8faff 0%, #eef3ff 100%) !important;
+    background-attachment: fixed !important;
+    color: var(--ink);
+}
+
+/* ---------- 3. GLASS HEADER ---------- */
+body > header {
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    background: linear-gradient(120deg, #00008b 0%, #0000cd 52%, #2130e0 100%) !important;
+    box-shadow: 0 18px 42px rgba(0, 0, 80, 0.32) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+    backdrop-filter: saturate(140%) blur(8px);
+}
+
+body > header::after {
+    content: "";
+    display: block;
+    height: 3px;
+    background: linear-gradient(90deg, #59e6c3, #7fb2ff, #c7b3ff, #59e6c3);
+    background-size: 300% 100%;
+    animation: header-sheen 9s linear infinite;
+}
+
+.site-title {
+    letter-spacing: 0.01em;
+    text-shadow: 0 2px 12px rgba(0, 0, 20, 0.35);
+}
+
+.site-logo {
+    filter: drop-shadow(0 6px 12px rgba(0, 0, 30, 0.4));
+}
+
+.nav-links a {
+    border-radius: 999px;
+    font-weight: 600;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    transition: transform var(--ease), background-color var(--ease), box-shadow var(--ease), color var(--ease);
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    background: #fff !important;
+    color: var(--navy) !important;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px rgba(0, 0, 40, 0.35);
+}
+
+/* ---------- 4. HEADINGS ---------- */
+main h1 {
+    background: linear-gradient(92deg, #00008b 0%, #2c4bff 45%, #0aa3a3 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: var(--navy);
+    letter-spacing: -0.015em;
+}
+
+h2, h3 {
+    letter-spacing: -0.01em;
+}
+
+.eyebrow {
+    letter-spacing: 0.18em;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.72rem;
+}
+
+/* ---------- 5. CARDS / SECTIONS ---------- */
+section,
+.panel,
+.stat-card,
+.access-card,
+.login-card,
+.contact-information,
+.contact-details,
+.table-wrap {
+    border-radius: var(--radius-lg);
+}
+
+section {
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    box-shadow: var(--shadow-sm);
+    background: linear-gradient(160deg, #ffffff 0%, #f7faff 100%);
+    transition: box-shadow var(--ease), transform var(--ease);
+}
+
+#master section:hover {
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-2px);
+}
+
+.panel,
+.stat-card,
+.access-card {
+    border: 1px solid var(--line) !important;
+    background: linear-gradient(160deg, #ffffff 0%, #f6f9ff 100%) !important;
+    box-shadow: var(--shadow-sm) !important;
+    transition: transform var(--ease), box-shadow var(--ease);
+}
+
+.stat-card:hover,
+.access-card:hover,
+.panel:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg) !important;
+}
+
+/* icon chips inside stat cards */
+.stat-icon {
+    border-radius: 16px !important;
+    background: linear-gradient(140deg, #0000cd, #2c4bff) !important;
+    color: #fff !important;
+    box-shadow: 0 12px 24px rgba(0, 0, 150, 0.28);
+}
+
+.stat-icon.mint {
+    background: linear-gradient(140deg, #0aa37a, #2fdca6) !important;
+    box-shadow: 0 12px 24px rgba(0, 130, 100, 0.28);
+}
+
+/* ---------- 6. BUTTONS ---------- */
+.button,
+button,
+input[type="submit"],
+input[type="button"] {
+    border-radius: 999px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    transition: transform var(--ease), box-shadow var(--ease), background-color var(--ease), color var(--ease);
+}
+
+.button-primary,
+.button.button-primary,
+button[type="submit"].button-primary {
+    background: linear-gradient(120deg, #0000cd 0%, #2c4bff 100%) !important;
+    color: #fff !important;
+    border: none !important;
+    box-shadow: 0 12px 26px rgba(0, 0, 150, 0.3);
+}
+
+.button-primary:hover,
+.button.button-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 18px 34px rgba(0, 0, 150, 0.4);
+}
+
+.button-outline,
+.button.button-outline {
+    background: #fff !important;
+    color: var(--navy) !important;
+    border: 1.5px solid #c9d6ff !important;
+}
+
+.button-outline:hover,
+.button.button-outline:hover {
+    border-color: var(--royal) !important;
+    background: #f2f6ff !important;
+    transform: translateY(-2px);
+}
+
+/* ---------- 7. FORMS ---------- */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+input[type="search"],
+input[type="tel"],
+select,
+textarea {
+    border-radius: 12px !important;
+    border: 1.5px solid #d6e0f7 !important;
+    background: #fbfdff !important;
+    padding: 0.65rem 0.85rem;
+    transition: border-color var(--ease), box-shadow var(--ease);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--royal) !important;
+    box-shadow: 0 0 0 4px rgba(44, 75, 255, 0.16) !important;
+}
+
+fieldset {
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+}
+
+legend {
+    padding: 0 0.4rem;
+    font-weight: 700;
+    color: var(--navy);
+}
+
+/* ---------- 8. TABLES ---------- */
+.table-wrap {
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow-sm);
+    overflow: auto;
+}
+
+table {
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+table thead th {
+    background: linear-gradient(120deg, #00008b, #0000cd 70%, #2130e0) !important;
+    color: #fff !important;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+}
+
+table tbody tr:nth-child(even) {
+    background: #f8faff;
+}
+
+table tbody tr:hover {
+    background: #eef4ff;
+}
+
+table tbody tr {
+    transition: background-color 140ms ease;
+}
+
+/* ---------- 9. BADGES ---------- */
+.grade-pill,
+.id-pill,
+.status-pill {
+    border-radius: 999px;
+    font-weight: 700;
+}
+
+.grade-pill {
+    background: linear-gradient(120deg, #eef2ff, #e2e9ff) !important;
+    color: var(--navy) !important;
+    border: 1px solid #d3ddff;
+}
+
+.grade-letter {
+    display: inline-grid;
+    place-items: center;
+    min-width: 1.9em;
+    margin-left: 0.4rem;
+    padding: 0.12rem 0.45rem;
+    border-radius: 9px;
+    font-size: 0.74rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    vertical-align: middle;
+    color: #fff;
+    background: linear-gradient(135deg, #5560a8, #7b86c9);
+    box-shadow: 0 6px 14px rgba(20, 30, 110, 0.2);
+}
+
+.grade-A { background: linear-gradient(135deg, #0f9d58, #2ad184); }
+.grade-B { background: linear-gradient(135deg, #1a73e8, #4aa3ff); }
+.grade-C { background: linear-gradient(135deg, #e0a500, #ffc94d); color: #3a2a00; }
+.grade-D { background: linear-gradient(135deg, #ef7c1a, #ffa95c); }
+.grade-E { background: linear-gradient(135deg, #d93a3a, #ff7070); }
+.grade-F { background: linear-gradient(135deg, #7d1414, #b52d2d); }
+
+.grade-legend {
+    margin-top: 0.9rem;
+    padding: 0.65rem 0.9rem;
+    border: 1px dashed #c2d1ff;
+    border-radius: 12px;
+    background: #f3f7ff;
+    color: var(--muted);
+    font-size: 0.84rem;
+}
+
+/* ---------- 10. DASHBOARD SIDEBAR ---------- */
+.sidebar {
+    background: linear-gradient(170deg, #050a3a 0%, #00008b 55%, #0000cd 100%) !important;
+    box-shadow: 18px 0 44px rgba(0, 0, 60, 0.28);
+}
+
+.brand-mark {
+    box-shadow: 0 10px 24px rgba(0, 0, 150, 0.35);
+}
+
+.nav-item {
+    border-radius: 12px;
+    transition: transform var(--ease), background-color var(--ease);
+}
+
+.nav-item:hover {
+    transform: translateX(3px);
+}
+
+.nav-item.active {
+    background: linear-gradient(120deg, rgba(255, 255, 255, 0.98), rgba(232, 240, 255, 0.95)) !important;
+    color: var(--navy) !important;
+    box-shadow: 0 12px 26px rgba(0, 0, 40, 0.32);
+}
+
+.topbar h1 {
+    margin: 0;
+}
+
+/* ---------- 11. LOGIN CARD ---------- */
+.login-card {
+    border: 1px solid #dbe5ff !important;
+    box-shadow: var(--shadow-lg) !important;
+    background: linear-gradient(165deg, #ffffff 0%, #f5f9ff 100%) !important;
+    position: relative;
+    overflow: hidden;
+}
+
+.login-card::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 5px;
+    background: linear-gradient(90deg, #00008b, #2c4bff, #12b886);
+}
+
+.login-brand {
+    background: linear-gradient(150deg, #00008b, #0000cd 60%, #2130e0) !important;
+    color: #fff;
+}
+
+/* ---------- 12. ANIMATION ---------- */
+@keyframes header-sheen {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 300% 50%; }
+}
+
+@keyframes rise-in {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+main > section,
+main > .panel,
+main > .stats,
+main > .table-wrap {
+    animation: rise-in 420ms ease both;
+}
+
+main > section:nth-of-type(2) { animation-delay: 60ms; }
+main > section:nth-of-type(3) { animation-delay: 120ms; }
+main > section:nth-of-type(4) { animation-delay: 180ms; }
+
+@media (prefers-reduced-motion: reduce) {
+    body > header::after,
+    main > section,
+    main > .panel,
+    main > .stats,
+    main > .table-wrap {
+        animation: none !important;
+    }
+
+    * {
+        transition: none !important;
+    }
+}
+
+/* ---------- 13. PRINT ---------- */
+@media print {
+    body {
+        background: #fff !important;
+    }
+
+    body > header,
+    .top-actions,
+    .button {
+        display: none !important;
+    }
+
+    .panel,
+    section {
+        box-shadow: none !important;
+        border: 1px solid #ccc !important;
+    }
+}
