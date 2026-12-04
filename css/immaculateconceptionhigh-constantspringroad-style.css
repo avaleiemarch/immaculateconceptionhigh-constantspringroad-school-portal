@@ -3,7 +3,7 @@
     Project: Group Project - Immaculate Conception High School Portal
     File: immaculateconceptionhigh-constantspringroad-style.css
     Lab: Friday 8-9:50AM
-    
+
     Group Members:
     1. Avalei March - 2509865
     2. Alexia Burkley - 2408730
@@ -111,7 +111,7 @@ header {
 .site-logo {
     height: 40px;
     width: auto;
-    max-width:none;
+    max-width: none;
 }
 
 /* CLASS SELECTOR */
@@ -191,4 +191,54 @@ header {
     .home img {
         max-width: 100%;
     }
+}
+
+body {
+    background:
+        radial-gradient(circle at 95% 5%, #e3eeff 0, transparent 24%),
+        var(--bg);
+}
+
+header {
+    background: linear-gradient(110deg, #00008b, #0000cd);
+    box-shadow: 0 8px 24px rgba(0, 0, 80, 0.2);
+}
+
+.nav-links a {
+    border: 1px solid transparent;
+    transition: transform 160ms ease, background-color 160ms ease, color 160ms ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    background: #fff;
+    color: var(--primary);
+    transform: translateY(-2px);
+}
+
+#master .home,
+#master .about,
+#master .contact {
+    border: 1px solid #dce8ff;
+    border-radius: 16px;
+    background: linear-gradient(145deg, #fff, #f5f8ff);
+    box-shadow: 0 12px 32px rgba(0, 0, 139, 0.09);
+    transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+#master .home:hover,
+#master .about:hover,
+#master .contact:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 18px 38px rgba(0, 0, 139, 0.14);
+}
+
+#master img {
+    border-radius: 14px;
+    box-shadow: 0 12px 28px rgba(0, 0, 139, 0.16);
+}
+
+a:focus-visible {
+    outline: 3px solid #7fb2ff;
+    outline-offset: 3px;
 }
