@@ -15,21 +15,26 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Finance dashboard for the Immaculate Conception High School portal.">
     <title>Finance | Immaculate Conception High School Portal</title>
 
     <link rel="stylesheet" href="../css/immaculateconceptionhigh-constantspringroad-style.css">
+    <link rel="stylesheet" href="portal.css">
     <link rel="stylesheet" href="../css/immaculateconceptionhigh-constantspringroad-finance.css">
     <link rel="stylesheet" href="../css/immaculateconceptionhigh-constantspringroad-modern.css">
 </head>
 <body>
-    <header>
+    <header class="site-header">
         <a href="immaculateconceptionhigh-constantspringroad-index.html" class="site-title">
             <img src="../assets/images/logo.png" alt="Immaculate Conception High School logo" class="site-logo">
             Immaculate Conception High School Portal
         </a>
-        <nav>
+        <nav aria-label="Portal navigation">
             <ul class="nav-links">
                 <li><a href="immaculateconceptionhigh-constantspringroad-index.html">Home</a></li>
+                <li><a href="immaculateconceptionhigh-constantspringroad-about.html">About</a></li>
+                <li><a href="immaculateconceptionhigh-constantspringroad-contact.html">Contact</a></li>
+                <li><a href="immaculateconceptionhigh-constantspringroad-login.html">Login</a></li>
                 <li><a href="admin-view.html">Admin Home</a></li>
                 <li><a href="index.html">Students &amp; Grades</a></li>
                 <li><a href="immaculateconceptionhigh-constantspringroad-finance.html" class="active">Finance</a></li>
@@ -38,60 +43,121 @@
         </nav>
     </header>
 
-    <main id="master">
-        <section>
-            <h1>Financial Management Dashboard</h1>
-            <p>Manage student fees, payments and balances.</p>
+    <main class="main-content no-sidebar">
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">ICHS &middot; FINANCE</p>
+                <h1>Financial management</h1>
+            </div>
+            <div class="top-actions">
+                <a class="button button-outline" href="admin-view.html">Admin home</a>
+                <a class="button button-outline" href="immaculateconceptionhigh-constantspringroad-reports.html">Reports</a>
+            </div>
+        </header>
+
+        <section class="welcome">
+            <div>
+                <p class="eyebrow light">TUITION LEDGER</p>
+                <h2>Manage student fees, payments and balances.</h2>
+                <p>Every student in the registry appears here with the fee set for the year. Record part payments as they arrive.</p>
+            </div>
         </section>
 
-        <section>
-            <h2>Financial Summary</h2>
-            <p>Total Fees: <span id="totalFees">J$0</span></p>
-            <p>Total Payments: <span id="totalPayments">J$0</span></p>
-            <p>Outstanding Balance: <span id="totalBalance">J$0</span></p>
+        <section class="stats" aria-label="Financial summary">
+            <article class="stat-card">
+                <div class="stat-icon violet">▣</div>
+                <p>Total fees</p>
+                <strong id="totalFees">J$0</strong>
+                <small>Billed across the registry</small>
+            </article>
+            <article class="stat-card">
+                <div class="stat-icon mint">✓</div>
+                <p>Total payments</p>
+                <strong id="totalPayments">J$0</strong>
+                <small>Received to date</small>
+            </article>
+            <article class="stat-card">
+                <div class="stat-icon gold">▤</div>
+                <p>Outstanding balance</p>
+                <strong id="totalBalance">J$0</strong>
+                <small>Still owed by students</small>
+            </article>
         </section>
 
-        <section>
-            <h2>Record Student Payment</h2>
-            <form id="paymentForm">
-                <label for="studentId">Student ID:</label>
-                <input type="text" id="studentId" required>
+        <section class="panel">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">RECEIPTS</p>
+                    <h2>Record a student payment</h2>
+                    <p class="muted">Enter the student ID from the registry and the amount received.</p>
+                </div>
+            </div>
+            <form id="paymentForm" class="form-grid">
+                <label for="studentId">Student ID
+                    <input type="text" id="studentId" maxlength="20" placeholder="e.g. 2405942" required>
+                </label>
 
-                <label for="amount">Payment Amount (J$):</label>
-                <input type="number" id="amount" min="1" required>
+                <label for="amount">Payment amount (J$)
+                    <input type="number" id="amount" min="1" step="0.01" placeholder="0.00" required>
+                </label>
 
-                <button type="submit">Record Payment</button>
+                <div class="form-buttons">
+                    <button class="button button-primary" type="submit">Record payment</button>
+                </div>
+
+                <p id="payment-status" class="form-message" role="status" aria-live="polite"></p>
             </form>
         </section>
 
-        <section>
-            <h2>Financial Records</h2>
+        <section class="panel">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">LEDGER</p>
+                    <h2>Financial records</h2>
+                    <p class="muted">Search by student name or ID, or filter by payment status.</p>
+                </div>
+            </div>
 
-            <label for="search">Search Student:</label>
-            <input type="search" id="search" placeholder="Search by name or ID">
+            <div class="toolbar">
+                <label class="search">
+                    <span aria-hidden="true">⌕</span>
+                    <input type="search" id="search" placeholder="Search by name or ID" aria-label="Search students">
+                </label>
+                <label class="select-wrap">
+                    <span class="sr-only">Payment status</span>
+                    <select id="statusFilter">
+                        <option value="All">All statuses</option>
+                        <option value="Paid">Paid</option>
+                        <option value="Pending">Pending</option>
+                        <option value="Outstanding">Outstanding</option>
+                    </select>
+                </label>
+                <span class="result-count" id="finance-result-count">0 students</span>
+            </div>
 
-            <label for="statusFilter">Payment Status:</label>
-            <select id="statusFilter">
-                <option value="All">All</option>
-                <option value="Paid">Paid</option>
-                <option value="Pending">Pending</option>
-                <option value="Outstanding">Outstanding</option>
-            </select>
-
-            <table>
-                <thead>
-                    <tr>
-                        <th>Student ID</th>
-                        <th>Student Name</th>
-                        <th>Fees</th>
-                        <th>Amount Paid</th>
-                        <th>Balance</th>
-                        <th>Status</th>
-                    </tr>
-                </thead>
-                <tbody id="financeRecords"></tbody>
-            </table>
+            <div class="table-wrap">
+                <table id="finance-table">
+                    <thead>
+                        <tr>
+                            <th>STUDENT ID</th>
+                            <th>STUDENT NAME</th>
+                            <th>FEES</th>
+                            <th>AMOUNT PAID</th>
+                            <th>BALANCE</th>
+                            <th>STATUS</th>
+                        </tr>
+                    </thead>
+                    <tbody id="financeRecords"></tbody>
+                </table>
+                <div class="empty-state" id="finance-empty">
+                    <div class="empty-icon">▣</div>
+                    <strong>No financial records to show</strong>
+                    <p>Register students in the dashboard, or clear the search and status filter.</p>
+                </div>
+            </div>
         </section>
+
+        <footer>Immaculate Conception High School <span>&middot;</span> Finance <span>&middot;</span> Data is saved in this browser</footer>
     </main>
 
     <script src="auth.js"></script>

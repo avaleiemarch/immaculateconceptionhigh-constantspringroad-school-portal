@@ -15,22 +15,27 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Student reporting for the Immaculate Conception High School portal.">
     <title>Reports | Immaculate Conception High School Portal</title>
 
     <link rel="stylesheet" href="../css/immaculateconceptionhigh-constantspringroad-style.css">
+    <link rel="stylesheet" href="portal.css">
     <link rel="stylesheet" href="../css/immaculateconceptionhigh-constantspringroad-finance.css">
     <link rel="stylesheet" href="../css/immaculateconceptionhigh-constantspringroad-modern.css">
 </head>
 <body>
-    <header>
+    <header class="site-header">
         <a href="immaculateconceptionhigh-constantspringroad-index.html" class="site-title">
             <img src="../assets/images/logo.png" alt="Immaculate Conception High School logo" class="site-logo">
             Immaculate Conception High School Portal
         </a>
 
-        <nav>
+        <nav aria-label="Portal navigation">
             <ul class="nav-links">
                 <li><a href="immaculateconceptionhigh-constantspringroad-index.html">Home</a></li>
+                <li><a href="immaculateconceptionhigh-constantspringroad-about.html">About</a></li>
+                <li><a href="immaculateconceptionhigh-constantspringroad-contact.html">Contact</a></li>
+                <li><a href="immaculateconceptionhigh-constantspringroad-login.html">Login</a></li>
                 <li><a href="admin-view.html">Admin Home</a></li>
                 <li><a href="index.html">Students &amp; Grades</a></li>
                 <li><a href="immaculateconceptionhigh-constantspringroad-finance.html">Finance</a></li>
@@ -39,40 +44,91 @@
         </nav>
     </header>
 
-    <main id="master">
-        <section>
-            <h1>Student Reporting System</h1>
-            <p>Search and view student information, grades and financial records.</p>
+    <main class="main-content no-sidebar">
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">ICHS &middot; REPORTS</p>
+                <h1>Student reporting</h1>
+            </div>
+            <div class="top-actions">
+                <a class="button button-outline" href="admin-view.html">Admin home</a>
+                <a class="button button-outline" href="immaculateconceptionhigh-constantspringroad-finance.html">Finance</a>
+            </div>
+        </header>
+
+        <section class="welcome">
+            <div>
+                <p class="eyebrow light">STUDENT RECORD</p>
+                <h2>Search a student's grades and fees in one place.</h2>
+                <p>Use the student's name or their seven-digit ID. Print the finished report from this page.</p>
+            </div>
         </section>
 
-        <section>
-            <h2>Search Student</h2>
-            <form id="reportForm">
-                <label for="reportSearch">Student Name or ID:</label>
-                <input type="search" id="reportSearch" required>
-                <button type="submit">Search</button>
-            </form>
+        <section class="panel">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">FIND A RECORD</p>
+                    <h2>Search student</h2>
+                    <p class="muted">Search by full name or student ID.</p>
+                </div>
+            </div>
+
+            <div class="toolbar">
+                <form id="reportForm" class="field-row">
+                    <label class="search">
+                        <span aria-hidden="true">⌕</span>
+                        <input type="search" id="reportSearch" placeholder="Student name or ID" aria-label="Student name or ID" required>
+                    </label>
+                    <button class="button button-primary" type="submit">Search</button>
+                </form>
+            </div>
+
+            <p id="report-status" class="form-message" role="status" aria-live="polite"></p>
         </section>
 
-        <section>
-            <h2>Student Information</h2>
-            <div id="studentInformation"></div>
+        <section class="panel">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">PROFILE</p>
+                    <h2>Student information</h2>
+                </div>
+            </div>
+            <div id="studentInformation" class="report-block"></div>
         </section>
 
-        <section>
-            <h2>Academic Report</h2>
-            <div id="academicReport"></div>
-            <p class="grade-legend">Grading scale: A 80–100 · B 70–79 · C 60–69 · D 50–59 · E 40–49 · F below 40</p>
+        <section class="panel">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">RESULTS</p>
+                    <h2>Academic report</h2>
+                </div>
+            </div>
+            <div id="academicReport" class="report-block"></div>
+            <p class="grade-legend">Grading scale: A 80&ndash;100 &middot; B 70&ndash;79 &middot; C 60&ndash;69 &middot; D 50&ndash;59 &middot; E 40&ndash;49 &middot; F below 40</p>
         </section>
 
-        <section>
-            <h2>Financial Statement</h2>
-            <div id="financialStatement"></div>
+        <section class="panel">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">FEES</p>
+                    <h2>Financial statement</h2>
+                </div>
+            </div>
+            <div id="financialStatement" class="report-block"></div>
         </section>
 
-        <section>
-            <button type="button" id="printReport">Print Student Report</button>
+        <section class="panel">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">PRINT</p>
+                    <h2>Print the report</h2>
+                    <p class="muted">Search for a student first, then print the page. The search and buttons are hidden on paper.</p>
+                </div>
+                <button class="button button-primary" type="button" id="printReport">Print student report</button>
+            </div>
         </section>
+
+        <footer>Immaculate Conception High School <span>&middot;</span> Reports <span>&middot;</span> Data is saved in this browser</footer>
     </main>
 
     <script src="auth.js"></script>

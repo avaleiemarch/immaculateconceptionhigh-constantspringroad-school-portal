@@ -3,7 +3,7 @@
  Project: Group Project - Immaculate Conception High School Portal
  File: immaculateconceptionhigh-constantspringroad-finance.js
  Lab: Friday 8-9:50AM
- 
+
  Group Members:
  1. Avalei March - 2509865
  2. Brandon Cole - 2405942
@@ -11,131 +11,187 @@
  4. Antonique Tulloch - 2401011
 */
 
-const auth = window.portalAuth;
-const currentUser = auth ? auth.currentUser() : null;
-const loginPage = 'immaculateconceptionhigh-constantspringroad-login.html';
+(function () {
+    'use strict';
 
-if (!currentUser) {
-    window.location.replace(loginPage);
-} else if (currentUser.role !== 'administrator') {
-    const destination = currentUser.role === 'viewer'
-        ? 'immaculateconceptionhigh-constantspringroad-reports.html'
-        : currentUser.role === 'teacher'
-            ? 'teacher.html'
-            : loginPage;
+    const auth = window.portalAuth;
+    const currentUser = auth ? auth.currentUser() : null;
+    const loginPage = 'immaculateconceptionhigh-constantspringroad-login.html';
+    const reportsPage = 'immaculateconceptionhigh-constantspringroad-reports.html';
+    const DEFAULT_FEE = 20000;
 
-    window.location.replace(destination);
-} else {
-    let registeredStudents = JSON.parse(localStorage.getItem("cit2011.students")) || [];
-    let savedFinance = JSON.parse(localStorage.getItem("financeStudents")) || [];
+    function readList(key) {
+        try {
+            const value = JSON.parse(localStorage.getItem(key) || '[]');
+            return Array.isArray(value) ? value : [];
+        } catch (error) {
+            return [];
+        }
+    }
 
-    let students = registeredStudents.map(function(student) {
-        let saved = savedFinance.find(function(record) {
+    function money(amount) {
+        return 'J$' + Number(amount || 0).toLocaleString();
+    }
+
+    function statusFor(student) {
+        const balance = student.fees - student.paid;
+
+        if (balance <= 0) {
+            return 'Paid';
+        }
+
+        return student.paid > 0 ? 'Pending' : 'Outstanding';
+    }
+
+    if (!currentUser) {
+        window.location.replace(loginPage);
+        return;
+    }
+
+    if (currentUser.role !== 'administrator') {
+        const destination = currentUser.role === 'viewer'
+            ? reportsPage
+            : currentUser.role === 'teacher'
+                ? 'teacher.html'
+                : loginPage;
+
+        window.location.replace(destination);
+        return;
+    }
+
+    let students = readList('cit2011.students').map(function (student) {
+        const saved = readList('financeStudents').find(function (record) {
             return String(record.id) === String(student.studentId);
         });
 
         return {
             id: student.studentId,
             name: student.fullName,
-            fees: saved ? saved.fees : 20000,
-            paid: saved ? saved.paid : 0
+            fees: saved ? Number(saved.fees) : DEFAULT_FEE,
+            paid: saved ? Number(saved.paid) : 0
         };
     });
 
-    localStorage.setItem("financeStudents", JSON.stringify(students));
+    const paymentForm = document.getElementById('paymentForm');
+    const searchInput = document.getElementById('search');
+    const statusFilter = document.getElementById('statusFilter');
+    const table = document.getElementById('finance-table');
+    const emptyState = document.getElementById('finance-empty');
+    const resultCount = document.getElementById('finance-result-count');
+    const paymentStatus = document.getElementById('payment-status');
+
+    function save() {
+        try {
+            localStorage.setItem('financeStudents', JSON.stringify(students));
+            return true;
+        } catch (error) {
+            showStatus('The payment could not be saved in this browser.', true);
+            return false;
+        }
+    }
+
+    function showStatus(text, isError) {
+        paymentStatus.textContent = text;
+        paymentStatus.classList.toggle('error', Boolean(isError));
+    }
 
     function updateFinance() {
-        let table = document.getElementById("financeRecords");
-        let search = document.getElementById("search").value.toLowerCase().trim();
-        let filter = document.getElementById("statusFilter").value;
+        const search = searchInput.value.trim().toLowerCase();
+        const filter = statusFilter.value;
+        const rows = document.getElementById('financeRecords');
+        let visible = 0;
 
-        table.innerHTML = "";
+        rows.replaceChildren();
 
-        students.forEach(function(student) {
-            let balance = student.fees - student.paid;
-            let status;
+        students.forEach(function (student) {
+            const balance = student.fees - student.paid;
+            const status = statusFor(student);
+            const matchesSearch = !search ||
+                student.name.toLowerCase().includes(search) ||
+                String(student.id).toLowerCase().includes(search);
 
-            if (balance === 0) {
-                status = "Paid";
-            } else if (student.paid > 0) {
-                status = "Pending";
-            } else {
-                status = "Outstanding";
-            }
-
-            if (!student.name.toLowerCase().includes(search) &&
-                !String(student.id).toLowerCase().includes(search)) {
+            if (!matchesSearch || (filter !== 'All' && status !== filter)) {
                 return;
             }
 
-            if (filter !== "All" && status !== filter) {
-                return;
-            }
+            visible += 1;
 
-            let row = table.insertRow();
-
+            const row = rows.insertRow();
             row.insertCell().textContent = student.id;
             row.insertCell().textContent = student.name;
-            row.insertCell().textContent = "J$" + student.fees.toLocaleString();
-            row.insertCell().textContent = "J$" + student.paid.toLocaleString();
-            row.insertCell().textContent = "J$" + balance.toLocaleString();
+            row.insertCell().textContent = money(student.fees);
+            row.insertCell().textContent = money(student.paid);
+            row.insertCell().textContent = money(balance);
             row.insertCell().textContent = status;
         });
 
-        let totalFees = 0;
-        let totalPayments = 0;
+        resultCount.textContent = visible + (visible === 1 ? ' student' : ' students');
+        table.style.display = visible ? 'table' : 'none';
+        emptyState.classList.toggle('visible', visible === 0);
 
-        students.forEach(function(student) {
-            totalFees += student.fees;
-            totalPayments += student.paid;
-        });
+        const totalFees = students.reduce(function (total, student) {
+            return total + student.fees;
+        }, 0);
 
-        let totalBalance = totalFees - totalPayments;
+        const totalPayments = students.reduce(function (total, student) {
+            return total + student.paid;
+        }, 0);
 
-        document.getElementById("totalFees").textContent =
-            "J$" + totalFees.toLocaleString();
-
-        document.getElementById("totalPayments").textContent =
-            "J$" + totalPayments.toLocaleString();
-
-        document.getElementById("totalBalance").textContent =
-            "J$" + totalBalance.toLocaleString();
+        document.getElementById('totalFees').textContent = money(totalFees);
+        document.getElementById('totalPayments').textContent = money(totalPayments);
+        document.getElementById('totalBalance').textContent = money(totalFees - totalPayments);
     }
 
-    document.getElementById("paymentForm").addEventListener("submit", function(event) {
+    paymentForm.addEventListener('submit', function (event) {
         event.preventDefault();
 
-        let id = document.getElementById("studentId").value.trim().toUpperCase();
-        let amount = Number(document.getElementById("amount").value);
-
-        let student = students.find(function(student) {
-            return String(student.id).toUpperCase() === id;
+        const id = document.getElementById('studentId').value.trim();
+        const amount = Number(document.getElementById('amount').value);
+        const student = students.find(function (record) {
+            return String(record.id).toLowerCase() === id.toLowerCase();
         });
 
-        if (!student) {
-            alert("Student not found.");
+        if (!id) {
+            showStatus('Enter the student ID first.', true);
             return;
         }
 
-        if (!Number.isFinite(amount) || amount <= 0 ||
-            amount > student.fees - student.paid) {
-            alert("Invalid payment amount.");
+        if (!student) {
+            showStatus('No student with ID ' + id + ' is registered. Check the ID in the dashboard.', true);
+            return;
+        }
+
+        const balance = student.fees - student.paid;
+
+        if (balance <= 0) {
+            showStatus(student.name + ' has already paid the full fee of ' + money(student.fees) + '.', true);
+            return;
+        }
+
+        if (!Number.isFinite(amount) || amount <= 0) {
+            showStatus('Enter a payment amount greater than zero.', true);
+            return;
+        }
+
+        if (amount > balance) {
+            showStatus('That is more than the ' + money(balance) + ' still owed by ' + student.name + '.', true);
             return;
         }
 
         student.paid += amount;
 
-        localStorage.setItem("financeStudents", JSON.stringify(students));
+        if (!save()) {
+            student.paid -= amount;
+            return;
+        }
 
+        paymentForm.reset();
+        showStatus('Payment of ' + money(amount) + ' recorded for ' + student.name + '.');
         updateFinance();
-
-        document.getElementById("paymentForm").reset();
-
-        alert("Payment recorded successfully.");
     });
 
-    document.getElementById("search").addEventListener("input", updateFinance);
-    document.getElementById("statusFilter").addEventListener("change", updateFinance);
+    searchInput.addEventListener('input', updateFinance);
+    statusFilter.addEventListener('change', updateFinance);
 
     updateFinance();
-}
+})();

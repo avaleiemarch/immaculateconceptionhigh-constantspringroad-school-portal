@@ -209,7 +209,8 @@ Group Members:
       id: account.id,
       fullName: account.fullName,
       email: account.email,
-      role: account.role
+      role: account.role,
+      subject: account.subject || ''
     };
 
     sessionStorage.setItem(KEYS.session, JSON.stringify(session));

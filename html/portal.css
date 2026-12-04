@@ -1136,6 +1136,128 @@ img.brand-mark {
   object-fit: contain;
 }
 
+/* ---------- CONTENT PAGES (public pages that share the portal shell) ---------- */
+.main-content.no-sidebar {
+  margin: 0 auto;
+  max-width: 1120px;
+}
+
+.panel .photo {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  margin-top: 18px;
+  border-radius: 14px;
+  box-shadow: 0 12px 28px rgba(0, 0, 139, .14);
+}
+
+.content-list {
+  margin: 14px 0 0;
+  padding-left: 1.15rem;
+  line-height: 1.95;
+  font-size: 13px;
+}
+
+.content-list b {
+  color: #00008b;
+}
+
+.content-address {
+  font-style: normal;
+  line-height: 1.95;
+  margin-top: 12px;
+  font-size: 13px;
+}
+
+.detail-list {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+}
+
+.detail-list li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px 16px;
+  padding: 11px 0;
+  border-bottom: 1px solid #f0f0f4;
+  font-size: 12px;
+}
+
+.detail-list li:last-child {
+  border-bottom: 0;
+}
+
+.detail-list .detail-label {
+  color: #85899e;
+  font-weight: 600;
+}
+
+.form-grid {
+  display: grid;
+  gap: 14px;
+  max-width: 580px;
+  margin-top: 20px;
+}
+
+.form-grid label {
+  display: grid;
+  gap: 6px;
+  color: #606479;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.form-grid input,
+.form-grid select,
+.form-grid textarea {
+  border: 1px solid #e6e6ee;
+  border-radius: 7px;
+  padding: 9px 10px;
+  font: 12px 'DM Sans', sans-serif;
+  color: var(--ink);
+  background: #fff;
+}
+
+.form-grid textarea {
+  resize: vertical;
+  min-height: 130px;
+}
+
+.form-grid input:focus,
+.form-grid select:focus,
+.form-grid textarea:focus {
+  outline: none;
+  border-color: #0000cd;
+  box-shadow: 0 0 0 3px #e8f0ff;
+}
+
+.form-grid .field-hint {
+  font-weight: 400;
+  color: #999cad;
+}
+
+.form-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.toolbar .field-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.form-message {
+  min-height: 1.3em;
+  margin: 14px 0 0;
+}
+
 @media (max-width: 650px) {
   .dashboard-layout {
     grid-template-columns: minmax(0, 1fr);

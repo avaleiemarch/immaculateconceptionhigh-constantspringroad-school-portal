@@ -111,20 +111,34 @@
     $('#teacher-grade-table').style.display = rows.length ? 'table' : 'none';
   }
 
+  function subjectsForTeacher() {
+    const assigned = String(user.subject || '').trim();
+
+    if (!assigned) {
+      return subjects
+        .slice()
+        .sort((a, b) => String(a).localeCompare(String(b)));
+    }
+
+    const matches = subjects.filter(
+      (subject) => String(subject).toLowerCase() === assigned.toLowerCase()
+    );
+
+    return matches.length ? matches : [assigned];
+  }
+
   function renderSubjectOptions() {
     const select = $('#teacher-subject');
+    const available = subjectsForTeacher();
     select.replaceChildren();
 
-    subjects
-      .slice()
-      .sort((a, b) => String(a).localeCompare(String(b)))
-      .forEach((subject) => {
-        select.add(new Option(subject, subject));
-      });
+    available.forEach((subject) => {
+      select.add(new Option(subject, subject));
+    });
 
-    select.disabled = subjects.length === 0;
+    select.disabled = available.length === 0;
 
-    if (subjects.length === 0) {
+    if (available.length === 0) {
       $('#teacher-grade-status').textContent =
         'An administrator needs to add subjects before grades can be entered.';
     }

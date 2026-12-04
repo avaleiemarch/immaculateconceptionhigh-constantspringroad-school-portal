@@ -15,169 +15,143 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Contact our school for enquiries and assistance.">
-    <title>Contact Us | School Portal</title>
+    <meta name="description" content="Contact Immaculate Conception High School for enquiries and assistance.">
+    <title>Contact Us | Immaculate Conception High School Portal</title>
     <link rel="stylesheet" href="../css/immaculateconceptionhigh-constantspringroad-style.css">
+    <link rel="stylesheet" href="portal.css">
     <link rel="stylesheet" href="../css/immaculateconceptionhigh-constantspringroad-modern.css">
+    <script src="contact.js" defer></script>
 </head>
 <body>
-    <header>
-        <h1>Contact Us</h1>
-
+    <header class="site-header">
         <a href="immaculateconceptionhigh-constantspringroad-index.html" class="site-title">
             <img src="../assets/images/logo.png" alt="Immaculate Conception High School logo" class="site-logo">
             Immaculate Conception High School Portal
         </a>
 
-        <nav aria-label="Main navigation">
+        <nav aria-label="Portal navigation">
             <ul class="nav-links">
                 <li><a href="immaculateconceptionhigh-constantspringroad-index.html">Home</a></li>
                 <li><a href="immaculateconceptionhigh-constantspringroad-about.html">About</a></li>
                 <li><a href="immaculateconceptionhigh-constantspringroad-contact.html" class="active">Contact</a></li>
                 <li><a href="immaculateconceptionhigh-constantspringroad-login.html">Login</a></li>
+                <li><a href="admin-view.html">Admin Home</a></li>
+                <li><a href="index.html">Students &amp; Grades</a></li>
+                <li><a href="immaculateconceptionhigh-constantspringroad-finance.html">Finance</a></li>
+                <li><a href="immaculateconceptionhigh-constantspringroad-reports.html">Reports</a></li>
             </ul>
         </nav>
     </header>
 
-    <main id="master">
-        <section class="contact-information">
-            <h2>Get in Touch</h2>
-            <p>
-                Have a question of need assistance?
-                Contact us using the information below.
-            </p>
+    <main class="main-content no-sidebar">
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">ICHS &middot; CONTACT</p>
+                <h1>Contact Us</h1>
+            </div>
+            <div class="top-actions">
+                <a class="button button-outline" href="immaculateconceptionhigh-constantspringroad-about.html">About the school</a>
+            </div>
+        </header>
 
-            <address>
+        <section class="welcome">
+            <div>
+                <p class="eyebrow light">WE ARE HERE TO HELP</p>
+                <h2>Questions about admissions, fees or school life?</h2>
+                <p>Have a question or need assistance? Contact us using the information below.</p>
+            </div>
+        </section>
+
+        <section class="panel">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">THE SCHOOL OFFICE</p>
+                    <h2>Get in touch</h2>
+                </div>
+            </div>
+
+            <address class="content-address">
                 <strong>School Address:</strong><br>
                 152 Constant Spring Road,<br>
                 Kingston, Jamaica.
             </address>
 
-            <div class="contact-details">
-                <p>
-                    <strong>Main Office:</strong>
-                    <a href="tel:">+1 (876) 924-1719</a>
-                </p>
-
-                <p>
-                    <strong>Email:</strong>
-                    <a href="mailto:">ichsfeedback@immaculatehigh.edu.jm</a>
-                </p>
-            </div>
-
-            <div class="operating-hours">
-                <h3>Operating Hours</h3>
-                <p><strong>Office Hours:</strong> MON-FRI: 8:00 AM to 4:00 PM</p>
-                <p><strong>School Hours:</strong> MON-FRI: 8:00 to 2:30 PM</p>
-            </div>
+            <ul class="detail-list">
+                <li>
+                    <span class="detail-label">Main Office</span>
+                    <a href="tel:+18769241719">+1 (876) 924-1719</a>
+                </li>
+                <li>
+                    <span class="detail-label">Email</span>
+                    <a href="mailto:ichsfeedback@immaculatehigh.edu.jm">ichsfeedback@immaculatehigh.edu.jm</a>
+                </li>
+                <li>
+                    <span class="detail-label">Office Hours</span>
+                    <span>MON&ndash;FRI: 8:00 AM to 4:00 PM</span>
+                </li>
+                <li>
+                    <span class="detail-label">School Hours</span>
+                    <span>MON&ndash;FRI: 8:00 AM to 2:30 PM</span>
+                </li>
+            </ul>
         </section>
 
-        <section id="contact-form-section">
-            <h2>Send Us a Message</h2>
-            <p>Complete the form below and provide details about your enquiry.</p>
+        <section class="panel" id="contact-form-section">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">SEND US A MESSAGE</p>
+                    <h2>Enquiry form</h2>
+                    <p class="muted">Complete the form below and provide details about your enquiry.</p>
+                </div>
+            </div>
 
-            <form id="contact-form">
-                <fieldset>
-                    <legend>Contact Form</legend>
+            <form id="contact-form" class="form-grid">
+                <label for="contact-name">Full name
+                    <input type="text" id="contact-name" name="fullName" placeholder="Enter your full name"
+                        minlength="2" maxlength="60" pattern="[A-Za-z][A-Za-z '-]*"
+                        title="Enter a name using letters, spaces, apostrophes or hyphens only." required>
+                </label>
 
-                    <div class="form-group">
-                        <label for="contact-name">Full Name:</label>
-                        <input type="text" id="contact-name" name="fullName" placeholder="Enter your full name"
-                            minlength="2" maxlength="60" pattern="[A-Za-z][A-Za-z '-]*"
-                            title="Enter a name using letters, spaces, apostrophes or hyphens only." required>
-                    </div>
+                <label for="contact-email">Email address
+                    <input type="email" id="contact-email" name="email" placeholder="example@email.com" maxlength="120" required>
+                </label>
 
-                    <div class="form-group">
-                        <label for="contact-email">Email Address:</label>
-                        <input type="email" id="contact-email" name="email" placeholder="example@email.com" required>
-                    </div>
+                <label for="contact-phone">Phone number (optional)
+                    <input type="tel" id="contact-phone" name="phone" placeholder="876-555-1234"
+                        pattern="(876|658)-[0-9]{3}-[0-9]{4}"
+                        title="Enter a Jamaican phone number in the format 876-555-1234 or 658-555-1234.">
+                </label>
 
-                    <div class="form-group">
-                        <label for="contact-phone">Phone Number (Optional):</label>
-                        <input type="tel" id="contact-phone" name="phone" placeholder="876-555-1234"
-                            pattern="(876|658)-[0-9]{3}-[0-9]{4}"
-                            title="Enter a Jamaican phone number in the format 876-555-1234 or 658-555-1234.">
-                    </div>
+                <label for="contact-enquiry">Enquiry type
+                    <select id="contact-enquiry" name="enquiryType" required>
+                        <option value="" disabled selected>Choose one</option>
+                        <option value="admissions">Admissions</option>
+                        <option value="academics">Academics</option>
+                        <option value="fees">Fees</option>
+                        <option value="general">General Enquiry</option>
+                    </select>
+                </label>
 
-                    <div class="form-group">
-                        <label for="contact-enquiry">Enquiry Type:</label>
-                        <select id="contact-enquiry" name="enquiryType" required>
-                            <option value="" disabled selected>Choose one</option>
-                            <option value="admissions">Admissions</option>
-                            <option value="academics">Academics</option>
-                            <option value="fees">Fees</option>
-                            <option value="general">General Enquiry</option>
-                        </select>
-                    </div>
+                <label for="contact-subject">Subject
+                    <input type="text" id="contact-subject" name="subject" placeholder="Enter your subject" maxlength="100" required>
+                </label>
 
-                    <div class="form-group">
-                        <label for="contact-subject">Subject:</label>
-                        <input type="text" id="contact-subject" name="subject"
-                            placeholder="Enter your subject" maxlength="100" required>
-                    </div>
+                <label for="contact-message">Your message
+                    <textarea id="contact-message" name="message" rows="6" minlength="20" maxlength="1000"
+                        placeholder="Type your message here..." required></textarea>
+                    <span class="field-hint">At least 20 characters.</span>
+                </label>
 
-                    <div class="form-group">
-                        <label for="contact-message">Your Message:</label>
-                        <textarea id="contact-message" name="message" rows="6" minlength="20" maxlength="1000"
-                            placeholder="Type your message here..." required></textarea>
-                    </div>
+                <div class="form-buttons">
+                    <button class="button button-primary" type="submit">Send message</button>
+                    <button class="button button-outline" type="reset">Clear form</button>
+                </div>
 
-                                        <p id="contact-status" role="status" aria-live="polite"
-                        style="margin: 0; font-weight: 700; color: #1d7a46;"></p>
-
-<div class="form-buttons">
-                        <button type="submit">Send Message</button>
-                        <button type="reset">Clear Form</button>
-                    </div>
-                </fieldset>
+                <p id="contact-status" class="form-message" role="status" aria-live="polite"></p>
             </form>
         </section>
+
+        <footer>Immaculate Conception High School <span>&middot;</span> School Portal <span>&middot;</span> Messages are stored in this browser</footer>
     </main>
-
-    <footer>
-        <p>&copy; 2026 School Portal. All Rights Reserved.</p>
-    </footer>
-<script>
-  (function () {
-    const form = document.getElementById('contact-form');
-    const status = document.getElementById('contact-status');
-
-    form.addEventListener('submit', (event) => {
-      event.preventDefault();
-
-      let messages = [];
-
-      try {
-        messages = JSON.parse(localStorage.getItem('cit2011.messages')) || [];
-      } catch (error) {
-        messages = [];
-      }
-
-      const name = document.getElementById('contact-name').value.trim();
-
-      messages.push({
-        fullName: name,
-        email: document.getElementById('contact-email').value.trim(),
-        phone: document.getElementById('contact-phone').value.trim(),
-        enquiryType: document.getElementById('contact-enquiry').value,
-        subject: document.getElementById('contact-subject').value.trim(),
-        message: document.getElementById('contact-message').value.trim(),
-        sentAt: new Date().toISOString()
-      });
-
-      try {
-        localStorage.setItem('cit2011.messages', JSON.stringify(messages));
-      } catch (error) {
-        status.style.color = '#a3283d';
-        status.textContent = 'This browser cannot store the message.';
-        return;
-      }
-
-      status.style.color = '#1d7a46';
-      status.textContent = `Thank you, ${name}. Your message was received and the school office will reply within two working days.`;
-      form.reset();
-    });
-  })();
-</script>
 </body>
 </html>

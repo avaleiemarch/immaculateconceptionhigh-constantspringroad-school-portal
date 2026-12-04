@@ -15,37 +15,81 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Immaculate Conception High School, Kingston, Jamaica. School portal home page.">
     <title>Home | Immaculate Conception High School Portal</title>
     <link rel="stylesheet" href="../css/immaculateconceptionhigh-constantspringroad-style.css">
+    <link rel="stylesheet" href="portal.css">
     <link rel="stylesheet" href="../css/immaculateconceptionhigh-constantspringroad-modern.css">
 </head>
 
 <body>
-    <header>
+    <header class="site-header">
         <a href="immaculateconceptionhigh-constantspringroad-index.html" class="site-title">
             <img src="../assets/images/logo.png" alt="Immaculate Conception High School logo" class="site-logo">
             Immaculate Conception High School Portal
         </a>
 
-        <nav>
+        <nav aria-label="Portal navigation">
             <ul class="nav-links">
                 <li><a href="immaculateconceptionhigh-constantspringroad-index.html" class="active">Home</a></li>
                 <li><a href="immaculateconceptionhigh-constantspringroad-about.html">About</a></li>
                 <li><a href="immaculateconceptionhigh-constantspringroad-contact.html">Contact</a></li>
                 <li><a href="immaculateconceptionhigh-constantspringroad-login.html">Login</a></li>
+                <li><a href="admin-view.html">Admin Home</a></li>
+                <li><a href="index.html">Students &amp; Grades</a></li>
+                <li><a href="immaculateconceptionhigh-constantspringroad-finance.html">Finance</a></li>
+                <li><a href="immaculateconceptionhigh-constantspringroad-reports.html">Reports</a></li>
             </ul>
         </nav>
     </header>
 
-    <main id="master">
-        <section class="home">
-            <h1>Welcome to Immaculate Conception High School</h1>
-            <p>
-                Welcome to the Immaculate Conception High School Portal.
-                Explore our website to learn more about our school.
-            </p>
-            <img src="../assets/images/frontoftheschool.png" alt="Front entrance of Immaculate Conception High School">
+    <main class="main-content no-sidebar">
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">ICHS &middot; SCHOOL PORTAL</p>
+                <h1>Welcome to Immaculate Conception High School</h1>
+            </div>
+            <div class="top-actions">
+                <a class="button button-primary" href="immaculateconceptionhigh-constantspringroad-login.html">Portal sign in</a>
+            </div>
+        </header>
+
+        <section class="welcome">
+            <div>
+                <p class="eyebrow light">KINGSTON, JAMAICA</p>
+                <h2>A Roman Catholic secondary school for girls on Constant Spring Road.</h2>
+                <p>Explore the school site, then sign in to reach the student, finance and reporting pages.</p>
+            </div>
+            <a class="button button-white" href="immaculateconceptionhigh-constantspringroad-about.html">About the school <span aria-hidden="true">&rarr;</span></a>
         </section>
+
+        <section class="panel">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">OUR CAMPUS</p>
+                    <h2>152 Constant Spring Road</h2>
+                    <p class="muted">The school has occupied the former Constant Spring Hotel property since 1941.</p>
+                </div>
+            </div>
+            <img class="photo" src="../assets/images/frontoftheschool.png" alt="Front entrance of Immaculate Conception High School">
+        </section>
+
+        <section class="panel">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">PORTAL ACCESS</p>
+                    <h2>Where would you like to go?</h2>
+                    <p class="muted">Signed-in staff reach the administration pages from the same menu at the top of every page.</p>
+                </div>
+            </div>
+            <ul class="detail-list">
+                <li><span class="detail-label">Administrators</span><span>Student registry, grades, finance ledger, reports and portal accounts.</span></li>
+                <li><span class="detail-label">Teachers</span><span>Grade entry and report cards for the classes they teach.</span></li>
+                <li><span class="detail-label">Portal Viewers</span><span>Read-only student reports.</span></li>
+            </ul>
+        </section>
+
+        <footer>Immaculate Conception High School <span>&middot;</span> School Portal <span>&middot;</span> Records are stored in this browser</footer>
     </main>
 </body>
 </html>

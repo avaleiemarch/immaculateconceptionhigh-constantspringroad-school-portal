@@ -1,125 +1,95 @@
 /*
  Course: CIT2011 Web Programming
     Project: Group Project - Immaculate Conception High School Portal
-    File: immaculateconceptionhigh-constantspringroad-style.css
+    File: immaculateconceptionhigh-constantspringroad-finance.css
     Lab: Friday 8-9:50AM
-    
+
     Group Members:
     1. Avalei March - 2509865
     2. Brandon Cole - 2405942
     3. Gerry Brown - 2506281
     4. Antonique Tulloch - 2401011
 */
-#paymentForm input,
-#search,
-#statusFilter,
-#reportSearch {
-    padding: 10px;
-    margin: 8px 5px;
-    border: 1px solid #ccc;
-    border-radius: 5px;
+
+/* Shared by the finance and reports pages. The look comes from portal.css
+   and the modern stylesheet, so only the page specific pieces live here. */
+
+#reportForm {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 0;
 }
 
-
-#paymentForm button,
-#reportForm button,
-#printReport {
-    background-color: #00008B;
-    color: white;
-    padding: 10px 20px;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
+#reportForm .search {
+    min-width: 240px;
 }
 
-#paymentForm button:hover,
-#reportForm button:hover,
-#printReport:hover {
-    background-color: #0000CD;
+.report-block {
+    margin-top: 14px;
+    font-size: 13px;
+    line-height: 1.9;
 }
 
-
-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-top: 20px;
+.report-block p {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0 0 8px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #f0f0f4;
 }
 
-th, td {
-    padding: 12px;
-    border: 1px solid #ddd;
-    text-align: left;
+.report-block p:last-child {
+    border-bottom: 0;
 }
 
-th {
-    background-color: #00008B;
-    color: white;
-}
-
-tr:nth-child(even) {
-    background-color: #f8f8ff;
-}
-
-/* Student reports */
-
-#studentInformation,
-#academicReport,
 #financialStatement {
-    line-height: 2;
+    font-weight: 600;
 }
-
-#studentInformation,
-#financialStatement {
-    white-space: pre-line;
-}
-
 
 @media print {
-    nav,
+    .site-header,
+    .top-actions,
+    .toolbar,
+    .stats,
+    .welcome,
+    footer,
     #reportForm,
     #printReport,
-    section:has(#reportForm),
-    section:has(#printReport) {
-        display: none;
-    }
-
-    header {
-        position: static;
-        background-color: white;
-        color: black;
-    }
-
-    header a,
-    header .site-title {
-        color: black;
+    .form-message,
+    .grade-legend {
+        display: none !important;
     }
 
     body {
-        background-color: white;
+        background: #fff !important;
     }
 
-    #master {
-        margin: 0;
-        padding: 0;
+    .main-content,
+    .main-content.no-sidebar {
+        margin: 0 !important;
+        padding: 0 !important;
+        max-width: none !important;
     }
 
-    #master section {
-        padding: 10px 0;
-        margin: 0;
-        min-height: 0;
-    }
-
+    .panel,
     section {
-        border: none;
-        box-shadow: none;
+        border: 1px solid #ccc !important;
+        box-shadow: none !important;
         break-inside: avoid;
+        margin-bottom: 12px !important;
     }
 
-    h1, h2 {
-        margin: 10px 0;
+    #master section:hover,
+    .panel:hover {
+        transform: none !important;
+        box-shadow: none !important;
     }
 
-    p {
-        margin: 5px 0;
+    .section-heading {
+        display: block;
     }
 }

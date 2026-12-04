@@ -11,99 +11,170 @@ Group Members:
 4. Antonique Tulloch - 2401011
 */
 
-const auth = window.portalAuth;
-const currentUser = auth ? auth.currentUser() : null;
-const loginPage = 'immaculateconceptionhigh-constantspringroad-login.html';
+(function () {
+    'use strict';
 
-if (!currentUser) {
-    window.location.replace(loginPage);
-} else if (!['administrator', 'viewer'].includes(currentUser.role)) {
-    window.location.replace(
-        currentUser.role === 'teacher' ? 'teacher.html' : loginPage
-    );
-} else {
-    document.getElementById("reportForm").addEventListener("submit", function(event) {
-        event.preventDefault();
+    const auth = window.portalAuth;
+    const currentUser = auth ? auth.currentUser() : null;
+    const loginPage = 'immaculateconceptionhigh-constantspringroad-login.html';
+    const DEFAULT_FEE = 20000;
 
-        let registry = JSON.parse(localStorage.getItem("cit2011.students")) || [];
-        let finance = JSON.parse(localStorage.getItem("financeStudents")) || [];
+    function readList(key) {
+        try {
+            const value = JSON.parse(localStorage.getItem(key) || '[]');
+            return Array.isArray(value) ? value : [];
+        } catch (error) {
+            return [];
+        }
+    }
 
-        let students = registry.map(function(student) {
-            let account = finance.find(function(record) {
-                return String(record.id) === String(student.studentId);
-            });
+    function money(amount) {
+        return 'J$' + Number(amount || 0).toLocaleString();
+    }
 
+    function escapeHTML(value) {
+        return String(value ?? '').replace(/[&<>"']/g, function (char) {
             return {
-                id: student.studentId,
-                name: student.fullName,
-                fees: account ? account.fees : 0,
-                paid: account ? account.paid : 0
-            };
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#39;'
+            }[char];
         });
-        let search = document.getElementById("reportSearch").value.toLowerCase().trim();
+    }
 
-        let student = students.find(function(student) {
-            return String(student.id).toLowerCase() === search ||
-                   student.name.toLowerCase().includes(search);
+    function detailList(rows) {
+        return '<ul class="detail-list">' + rows.map(function (row) {
+            return '<li><span class="detail-label">' + escapeHTML(row[0]) +
+                '</span><span>' + escapeHTML(row[1]) + '</span></li>';
+        }).join('') + '</ul>';
+    }
+
+    if (!currentUser) {
+        window.location.replace(loginPage);
+        return;
+    }
+
+    if (currentUser.role !== 'administrator' && currentUser.role !== 'viewer') {
+        window.location.replace(
+            currentUser.role === 'teacher' ? 'teacher.html' : loginPage
+        );
+        return;
+    }
+
+    const form = document.getElementById('reportForm');
+    const searchInput = document.getElementById('reportSearch');
+    const statusMessage = document.getElementById('report-status');
+    const studentInformation = document.getElementById('studentInformation');
+    const academicReport = document.getElementById('academicReport');
+    const financialStatement = document.getElementById('financialStatement');
+
+    function showStatus(text, isError) {
+        statusMessage.textContent = text;
+        statusMessage.classList.toggle('error', Boolean(isError));
+    }
+
+    function clearReport() {
+        studentInformation.innerHTML = '';
+        academicReport.innerHTML = '';
+        financialStatement.innerHTML = '';
+    }
+
+    function studentReport(search) {
+        const registry = readList('cit2011.students');
+        const finance = readList('financeStudents');
+
+        const student = registry.find(function (record) {
+            return String(record.studentId).toLowerCase() === search ||
+                String(record.fullName).toLowerCase().includes(search);
         });
 
-        document.getElementById("studentInformation").textContent = "";
-        document.getElementById("academicReport").textContent = "";
-        document.getElementById("financialStatement").textContent = "";
+        if (!student) {
+            return null;
+        }
 
-        if (search === "" || !student) {
-            alert("Student record not found.");
+        return {
+            student: student,
+            account: finance.find(function (record) {
+                return String(record.id) === String(student.studentId);
+            })
+        };
+    }
+
+    form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        showStatus('');
+
+        const search = searchInput.value.trim().toLowerCase();
+
+        if (!search) {
+            clearReport();
+            showStatus('Enter a student name or ID to search.', true);
             return;
         }
 
-        document.getElementById("studentInformation").textContent =
-            "Student ID: " + student.id + "\n" +
-            "Student Name: " + student.name;
+        const report = studentReport(search);
 
-        let grades = JSON.parse(localStorage.getItem("cit2011.grades")) || [];
+        if (!report) {
+            clearReport();
+            showStatus('No student matches "' + searchInput.value.trim() + '". Check the name or ID in the registry.', true);
+            return;
+        }
 
-        let studentGrades = grades.filter(function(grade) {
-            return String(grade.studentId) === String(student.id);
+        const student = report.student;
+        const account = report.account;
+
+        const fees = account ? Number(account.fees) : DEFAULT_FEE;
+        const paid = account ? Number(account.paid) : 0;
+        const balance = fees - paid;
+        const paymentStatus = balance <= 0 ? 'Paid' : paid > 0 ? 'Pending' : 'Outstanding';
+
+        studentInformation.innerHTML = detailList([
+            ['Student ID', student.studentId],
+            ['Student name', student.fullName],
+            ['Email', student.email || 'Not recorded'],
+            ['Semester', student.activeSemester || 'Not set']
+        ]);
+
+        const grades = readList('cit2011.grades').filter(function (grade) {
+            return String(grade.studentId) === String(student.studentId);
         });
 
-        let academicReport = document.getElementById("academicReport");
-
-        if (studentGrades.length === 0) {
-            academicReport.textContent = "No academic grades available.";
+        if (grades.length === 0) {
+            academicReport.innerHTML = '<p class="muted">No academic grades have been recorded for this student.</p>';
         } else {
-            studentGrades.forEach(function(grade) {
-                let result = document.createElement("p");
-                result.textContent = grade.subject + ": " +
-                    grade.score + "% (" + grade.semester + ") — Grade " +
-                    window.portalGrades.letterFor(grade.score);
-                academicReport.appendChild(result);
-            });
+            academicReport.innerHTML = grades
+                .slice()
+                .sort(function (a, b) {
+                    return String(a.subject).localeCompare(String(b.subject)) ||
+                        String(a.semester).localeCompare(String(b.semester));
+                })
+                .map(function (grade) {
+                    return '<p>' + escapeHTML(grade.subject) + ' &middot; ' +
+                        escapeHTML(grade.semester) + ' &middot; ' +
+                        escapeHTML(grade.score) + '%' +
+                        window.portalGrades.badge(grade.score) + '</p>';
+                })
+                .join('');
         }
 
-        let balance = student.fees - student.paid;
-        let status;
+        financialStatement.innerHTML = detailList([
+            ['Total fees', money(fees)],
+            ['Amount paid', money(paid)],
+            ['Outstanding balance', money(balance)],
+            ['Payment status', paymentStatus]
+        ]);
 
-        if (balance === 0) {
-            status = "Paid";
-        } else if (student.paid > 0) {
-            status = "Pending";
-        } else {
-            status = "Outstanding";
-        }
-
-        document.getElementById("financialStatement").textContent =
-            "Total Fees: J$" + student.fees.toLocaleString() + "\n" +
-            "Amount Paid: J$" + student.paid.toLocaleString() + "\n" +
-            "Outstanding Balance: J$" + balance.toLocaleString() + "\n" +
-            "Payment Status: " + status;
+        showStatus('Report loaded for ' + student.fullName + '.');
     });
 
-    document.getElementById("printReport").addEventListener("click", function() {
-        if (document.getElementById("studentInformation").textContent === "") {
-            alert("Please search for a student first.");
+    document.getElementById('printReport').addEventListener('click', function () {
+        if (studentInformation.innerHTML.trim() === '') {
+            showStatus('Search for a student before printing the report.', true);
             return;
         }
 
         window.print();
     });
-}
+})();
